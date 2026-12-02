@@ -19,26 +19,26 @@ export const site = {
   name: "Tuan Tran",
   role: "Senior Full-Stack Engineer",
   tagline:
-    "I build SaaS, marketplace, and Web3 products end to end with React, Next.js, TypeScript, Node.js, and PostgreSQL, from architecture to production.",
+    "I build SaaS platforms, marketplaces, and Web3 products with React, Next.js, TypeScript, Node.js, and PostgreSQL.",
   summary:
-    "Senior Full-Stack Engineer with 7 years of experience building SaaS, marketplace, enterprise, and Web3 products. Frontend specialist in React, Next.js, and TypeScript; full-stack since 2025 with Node.js, Supabase, and PostgreSQL. Leads architecture across frontend, API, and database, and sets the performance, testing, and accessibility standards teams follow. Ships production AI features and works AI-first with Claude Code and Cursor, backed by review and tests. Mentors developers and works directly with founders.",
+    "Senior full-stack engineer with 7 years of building SaaS platforms, marketplaces, enterprise apps, and Web3 products for international clients. Strongest in React, Next.js, and TypeScript, and comfortable owning the backend in Node.js and PostgreSQL, including multi-tenant architecture, API design, authentication, and cloud integrations. Has shipped production AI features and uses Claude Code and Cursor daily, reviewing and testing every change.",
   email: "tmtuanyd@gmail.com",
   cvPdf: "/TuanTranCV.pdf",
   photo: "/tuan-tran-portrait.jpg",
   phone: "+84 346 731 336",
   phoneHref: "tel:+84346731336",
-  location: "Hanoi, Vietnam · Remote",
+  location: "Hanoi, Vietnam",
   availability: "Open to opportunities",
   now: "Senior Full-Stack Engineer at Support Dept. (Australia)",
   education:
-    "Hanoi University of Science and Technology — Engineer's Degree in Automatic Control (Very Good)",
+    "Hanoi University of Science and Technology — Engineer's Degree in Automatic Control (Very Good), 2013–2018",
   social: {
     github: "https://github.com/tmtuanyd",
     linkedin: "https://www.linkedin.com/in/tuan-tran-71ba90191",
   },
   metrics: [
     { value: "7", label: "years shipping products" },
-    { value: "10", label: "products for clients in AU, NZ, Europe, US" },
+    { value: "10+", label: "products for clients in AU, NZ, Europe, US" },
     { value: "230+", label: "API routes designed under one auth contract" },
     { value: "−1.4 MB", label: "first-load JS cut across 14 routes" },
   ],
@@ -46,6 +46,8 @@ export const site = {
     "ReelWork",
     "InsureVault",
     "Datameer",
+    "Hansefit",
+    "Realclixx",
     "Swyft Energy",
     "Klarland Meet",
     "MIAB",
@@ -63,8 +65,10 @@ export const site = {
         "React Hook Form",
         "Zod",
         "Tailwind CSS",
-        "Material UI",
+        "MUI",
         "Three.js",
+        "Highcharts",
+        "Solana Web3.js",
         "Astro",
       ],
     },
@@ -72,15 +76,20 @@ export const site = {
       label: "Backend & Data",
       items: [
         "Node.js",
+        "NestJS",
+        "Express",
         "Fastify",
-        "Supabase",
         "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "Supabase",
         "Row-Level Security",
         "REST",
         "OpenAPI",
         "GraphQL",
         "Socket.IO",
         "Stripe",
+        "PHP",
       ],
     },
     {
@@ -88,25 +97,40 @@ export const site = {
       items: [
         "AWS S3",
         "Lambda",
+        "Amplify",
         "MediaConvert",
+        "Cognito",
+        "SES",
         "Cloudflare",
-        "Firebase Cloud Messaging",
+        "Firebase",
         "Resend",
         "Twilio",
+        "Google Maps",
         "Payload CMS",
         "Contentful",
         "Vercel",
       ],
     },
     {
+      label: "Analytics & Tracking",
+      items: [
+        "GA4",
+        "Google Tag Manager",
+        "Google Ads conversion tracking",
+        "Consent Mode v2",
+        "Looker Studio",
+        "PostHog",
+      ],
+    },
+    {
       label: "AI",
       items: [
-        "OpenAI API",
+        "LLM APIs (OpenAI)",
         "GPT-4o vision",
         "Moderation",
         "Assistants",
         "Structured output",
-        "Fail-safe AI pipelines",
+        "Fallbacks for AI outages",
         "Claude Code",
         "Cursor",
       ],
@@ -119,7 +143,7 @@ export const site = {
         "RBAC",
         "Frontend architecture",
         "Design systems",
-        "Core Web Vitals",
+        "Performance (Core Web Vitals)",
         "WCAG AA",
         "SSR",
       ],
@@ -132,9 +156,8 @@ export const site = {
         "Jest",
         "React Testing Library",
         "Cucumber",
-        "GitHub Actions",
+        "GitHub Actions (CI/CD)",
         "Sentry",
-        "PostHog",
       ],
     },
   ],
@@ -146,22 +169,22 @@ export const site = {
       place: "Remote, Australia",
       projects: "ReelWork, InsureVault",
       highlights: [
-        "Architected new SaaS platforms from scratch, choosing the stack, state management, and database schema.",
-        "Set engineering standards across client products: code review guidelines, contract and regression tests, CI quality gates (coverage floors, bundle budgets), and CI/CD pipelines.",
-        "Built an AI-assisted delivery workflow on Claude Code: hooks that block a commit or PR until a claim-by-claim review checklist is complete, and a reviewer agent that reviews changes without the author's context.",
-        "Worked directly with founders and client stakeholders to turn requirements into specs and release plans.",
+        "Built new SaaS products from scratch, choosing the stack and designing the database schema.",
+        "Set up CI/CD pipelines with contract tests, coverage floors, and bundle-size budgets, and wrote the team's code review guidelines.",
+        "Built a Claude Code workflow where a hook blocks commits and PRs until the review checklist is filled in, and a second agent reviews each change without the author's context.",
+        "Worked directly with founders to turn rough requirements into specs and release plans.",
       ],
     },
     {
       company: "ANSYS ICA GmbH",
-      title: "Frontend Engineer",
+      title: "Full-Stack Engineer",
       period: "Dec 2022 – Jun 2025",
       place: "Remote, Germany",
-      projects: "Klarland Meet, Datameer, Webshop 3.0",
+      projects: "Klarland Meet, Datameer, Webshop 3.0, Realclixx, Hansefit",
       highlights: [
-        "Modernized the frontends of several client applications and set the coding standards and architectural patterns the team followed.",
-        "Delivered client projects for Germany, the Netherlands, and the US with distributed Product, Design, and QA teams across time zones in Agile sprints.",
-        "Created a shared component library that cut code duplication by 30% and sped up feature delivery across teams.",
+        "Modernized the frontends of several client apps and set the coding standards the team followed.",
+        "Worked in Agile sprints with product, design, and QA teams across time zones, for clients in Germany, the Netherlands, and the US.",
+        "Built a shared component library that cut duplicated UI code by about 30%.",
         "Mentored junior developers and ran technical interviews for the frontend team.",
       ],
     },
@@ -172,8 +195,8 @@ export const site = {
       place: "Hanoi, Vietnam",
       projects: "Pipelyne by Swyft Energy",
       highlights: [
-        "Delivered responsive, high-performance web apps for international clients on tight release schedules.",
-        "Refactored legacy code into a modular frontend architecture that made features easier to extend and test.",
+        "Built web apps for international clients on tight release schedules.",
+        "Refactored legacy code into modules that were easier to extend and test.",
       ],
     },
     {
@@ -183,8 +206,8 @@ export const site = {
       place: "Hanoi, Vietnam",
       projects: "Ilico",
       highlights: [
-        "Built responsive, user-focused web apps with React and Next.js.",
-        "Shipped features through peer review and testing with a distributed team across the full development lifecycle.",
+        "Built web apps in React and Next.js.",
+        "Worked in a distributed team with code review and testing on every feature.",
       ],
     },
     {
@@ -192,10 +215,10 @@ export const site = {
       title: "Senior Full-Stack Engineer",
       period: "Apr 2025 – Present",
       place: "Remote",
-      projects: "Lead Visibility Tool, Phoenix, AIntivirus",
+      projects: "Lead Visibility Tool, AIntivirus",
       highlights: [
-        "Shipped a ranking tracker for a UK lead-generation agency in under a month, from spec to production, as the only developer.",
-        "Led frontend development of a US health-tech brand site and store, and built the content hub, merch store, and Solana bridge app for a Web3 platform.",
+        "Built a ranking tracker for a UK lead-generation agency alone and shipped it in under a month.",
+        "Built the content hub, merch store, and a Solana bridge app for a US Web3 brand.",
       ],
     },
   ],
@@ -208,9 +231,9 @@ export const site = {
       summary:
         "Hospitality workers replace the CV with a short video profile; venues discover candidates, message them, post shifts, and run rosters across web and mobile.",
       highlights: [
-        "Cut ~1.4 MB of first-load JavaScript across 14 routes and added CI bundle budgets and real-user Core Web Vitals tracking.",
-        "Kept AI video moderation running through an OpenAI outage with an incident mode and alerts when a reel cannot be screened.",
-        "Brought core flows to WCAG AA and held app test coverage at 80.8%+ on a 600-route Next.js platform.",
+        "Cut about 1.4 MB of first-load JavaScript across 14 routes (the analytics page dropped 32%), then added bundle budgets in CI and real-user Core Web Vitals tracking.",
+        "Added an incident mode so AI video moderation keeps working during an OpenAI outage instead of sending every new reel to manual review.",
+        "Brought the core flows up to WCAG AA and held test coverage at 80.8% in a 600-route Next.js codebase.",
       ],
       stack: ["Next.js 16", "React 19", "Supabase", "PostgreSQL", "OpenAI", "Stripe", "Playwright"],
       image: {
@@ -228,9 +251,9 @@ export const site = {
       summary:
         "Insurance SaaS for administrators, brokers, insurers, photographers, and customers on web and mobile. I led development of the platform.",
       highlights: [
-        "Led a Next.js and Supabase platform with 5 role-based portals on dedicated subdomains.",
-        "Designed the 230+ route API around one auth and response contract, and added Bearer-token auth so the mobile app shares it (79 routes).",
-        "Introduced GPT-4o document extraction that turns scanned valuation forms into inventory items, replacing manual entry.",
+        "Designed the API (230+ routes) around one auth and error contract, then added Bearer tokens to 79 routes so the mobile app uses the same API as the web.",
+        "Replaced manual item entry with GPT-4o: it reads scanned valuation forms and returns the items as structured JSON.",
+        "Migrated 2,928 policies and 230,000+ files from the client's old system. After 14 rehearsals, only 27 files failed, all with known causes.",
       ],
       stack: ["Next.js", "Supabase", "PostgreSQL", "AWS MediaConvert", "Cloudflare", "Stripe", "OpenAI"],
       image: {
@@ -251,11 +274,11 @@ export const site = {
       summary:
         "Smart questionnaires that turn website visitors into leads with instant product recommendations, white-labeled on each client's domain (Swyft Energy, Bord Gáis Energy).",
       highlights: [
-        "Architected the frontend for a multi-role system (Superadmin, Admin, Customer).",
-        "Built the admin Questionnaire Builder for branching logic, outcomes, and product mappings without code.",
-        "Shipped the customer recommendation flow with Stripe payment, and the Swyft Energy marketing site.",
+        "Designed the frontend for three roles (superadmin, admin, customer), each with its own workflow and permissions.",
+        "Built the Questionnaire Builder, where admins set up branching logic and product recommendations without code.",
+        "Built the customer recommendation flow with Stripe payment, and the Swyft Energy website.",
       ],
-      stack: ["React", "TypeScript", "Material UI", "TanStack Query", "Formik", "Stripe", "Monorepo"],
+      stack: ["React", "TypeScript", "MUI", "TanStack Query", "Formik", "Stripe", "Monorepo"],
       image: {
         src: "/projects/swyft.webp",
         alt: "Swyft Energy homepage, which sends visitors into the Pipelyne questionnaire.",
@@ -274,9 +297,8 @@ export const site = {
       summary:
         "Low-code data transformation platform built natively for Snowflake, with visual workflows for data teams.",
       highlights: [
-        "Developed enterprise data-management interfaces for workflow automation, analytics, and reporting.",
-        "Built drag-and-drop workflow editing with dnd kit.",
-        "Created reusable React modules and GraphQL integrations shared across product areas, covered by Playwright and Cucumber tests.",
+        "Built data-management screens for workflow automation and reporting, including a drag-and-drop workflow editor.",
+        "Wrote React modules and GraphQL integrations that several product areas reused, covered by Playwright and Cucumber tests.",
       ],
       stack: ["React", "TypeScript", "GraphQL", "Redux", "MUI", "dnd kit", "Playwright"],
       image: {
@@ -294,11 +316,11 @@ export const site = {
       category: "Virtual collaboration platform",
       client: "Germany · ANSYS ICA",
       summary:
-        "Online meetings, digital showrooms, and collaborative workspaces with real-time communication.",
+        "Virtual collaboration platform where organizations host online meetings, digital showrooms, and shared workspaces.",
       highlights: [
-        "Real-time meetings and group chat (Jitsi, Socket.IO), live streams, and notifications.",
-        "Admin tooling: landing page builder, multi-language surveys, Q&A, and analytics.",
-        "Extended the Three.js digital showroom with configurable stages and 3D object settings.",
+        "Built video meetings and group chat on Jitsi and Socket.IO, plus live streams and browser notifications.",
+        "Built the admin tools, including a landing page builder, multi-language surveys, a Q&A module, and event analytics.",
+        "Extended the Three.js showroom with a configurable stage, resizable overlays, and per-object 3D settings.",
       ],
       stack: ["React", "Redux", "Socket.IO", "Jitsi", "Three.js"],
       image: {
@@ -309,40 +331,47 @@ export const site = {
       links: [{ label: "Live platform", href: "https://klar.land" }],
     },
     {
-      slug: "aintivirus",
-      title: "AIntivirus",
-      category: "Web3 brand & commerce platform",
-      client: "US · Freelance",
+      slug: "realclixx",
+      title: "Realclixx",
+      category: "Social platform for movies & music",
+      client: "Germany · ANSYS ICA",
       summary:
-        "Content, NFT-gated media, merch commerce, and Solana trading services in one brand platform.",
+        "Social platform where fans follow creators and companies around movie, music, and video content.",
       highlights: [
-        "Content hub and homepage with video, search, and recommendations from Contentful.",
-        "Merch store frontend: cart, checkout, order history, eSIM, gift card, and trade-in pages.",
-        "Solana bridge app with wallet connection, transaction confirmation, and an OpenAI Assistants chat.",
+        "Built followers and following end to end, from paginated MongoDB endpoints to the profile UI.",
+        "Added search filters and TMDB movie data to the GraphQL API, and fixed how the app handled expired tokens and flaky networks.",
       ],
-      stack: ["Next.js", "TypeScript", "Solana Web3.js", "Contentful", "Mux"],
-      image: {
-        src: "/projects/aintivirus.webp",
-        alt: "AIntivirus homepage as archived in January 2026.",
-        domain: "aintivirus.ai (archived)",
-      },
-      links: [
-        {
-          label: "Archived site (Jan 2026)",
-          href: "https://web.archive.org/web/20260125231843/https://aintivirus.ai/",
-        },
+      stack: ["Next.js", "TypeScript", "Express", "Apollo GraphQL", "MongoDB", "Redis"],
+      links: [],
+      status: "Client product, no public link",
+    },
+    {
+      slug: "hansefit",
+      title: "Hansefit Partner Portal",
+      category: "Corporate fitness partner portal",
+      client: "Germany · ANSYS ICA",
+      summary:
+        "Partner portal for Hansefit, a German corporate fitness network: courses, events, check-ins, and marketing materials.",
+      highlights: [
+        "Upgraded the portal from MUI v4 to v5 and built the course and event tables on DataGrid Pro, plus a check-in statistics page.",
+        "Built the partner FAQ on both sides: Pimcore (PHP) APIs and the FAQ and support pages in the portal.",
+        "Added a library of marketing materials served from S3 through AWS Amplify.",
       ],
+      stack: ["React", "TypeScript", "MUI v5", "DataGrid Pro", "AWS Amplify", "Pimcore (PHP)"],
+      links: [],
+      status: "Private partner portal",
     },
     {
       slug: "webshop",
       title: "Webshop 3.0 (MIAB)",
       category: "Multi-tenant SSR e-commerce",
       client: "Netherlands · ANSYS ICA",
-      summary: "Multiple branded marketplaces served from one shared SSR frontend.",
+      summary:
+        "Multi-tenant SSR e-commerce platform that runs several branded marketplaces from one codebase.",
       highlights: [
-        "SSR subdomain routing so each brand runs its own storefront.",
-        "AI shopping assistant chat and search by image.",
-        "Checkout, account, and post-purchase flows; accessibility and SEO work.",
+        "Built the SSR subdomain routing that gives each brand its own storefront.",
+        "Built the AI shopping assistant chat and search by image.",
+        "Shipped guest checkout, promo codes, postcode address lookup, order history, and product comparison.",
       ],
       stack: ["Preact", "Razzle (SSR)", "GraphQL", "Auth0", "Stripe"],
       image: {
@@ -362,6 +391,21 @@ export const site = {
       ],
     },
     {
+      slug: "dewiz",
+      title: "deWiz",
+      category: "Golf swing analytics",
+      client: "Sweden · ANSYS ICA",
+      summary:
+        "Data website where golfers explore swing sessions, tempo, and hand-speed metrics from the deWiz training device.",
+      highlights: [
+        "Built the swing charts in Highcharts (transition, tempo, max hand speed), with multi-club comparison and unit switching.",
+        "Created the session explorer on Google Maps and an Excel export, and moved the codebase from JavaScript to TypeScript.",
+      ],
+      stack: ["React", "TypeScript", "MUI", "Highcharts", "Google Maps", "Firebase"],
+      links: [],
+      status: "Private customer app",
+    },
+    {
       slug: "lead-visibility",
       title: "Lead Visibility Tool",
       category: "SEO ranking tracker",
@@ -369,13 +413,38 @@ export const site = {
       summary:
         "Tracks each prospect's monthly Google rank for buyer key phrases for LeadGenerators Digital, replacing a spreadsheet.",
       highlights: [
-        "Sole developer, spec to production in under a month.",
-        "DataForSEO top-100 checks with 7-day result reuse, so repeat checks cost nothing.",
-        "React + Vite frontend, Fastify API, Supabase with row-level security.",
+        "Built it alone and shipped it in under a month, with a React frontend, a small Fastify API, and Supabase.",
+        "Checked the top 100 Google results per phrase through DataForSEO, reusing last week's results so repeat checks cost nothing.",
+        "When Google started wrapping result links in October 2026, kept rankings accurate by matching each result on the site address Google displays.",
       ],
       stack: ["React", "Fastify", "Supabase", "DataForSEO", "Vitest"],
       links: [],
       status: "Private client app",
+    },
+    {
+      slug: "aintivirus",
+      title: "AIntivirus",
+      category: "Web3 brand & commerce platform",
+      client: "US · Freelance",
+      summary:
+        "Content, NFT-gated media, merch commerce, and Solana trading services in one brand platform.",
+      highlights: [
+        "Built the homepage and content hub (blog, stories, podcasts) with search and Contentful recommendations.",
+        "Built the merch store from product pages to checkout and order history, plus eSIM, gift card, and trade-in pages.",
+        "Started a Solana bridge app with wallet connection and transaction confirmation, and added an OpenAI Assistants chat.",
+      ],
+      stack: ["Next.js", "TypeScript", "Solana Web3.js", "Contentful", "Mux"],
+      image: {
+        src: "/projects/aintivirus.webp",
+        alt: "AIntivirus homepage as archived in January 2026.",
+        domain: "aintivirus.ai (archived)",
+      },
+      links: [
+        {
+          label: "Archived site (Jan 2026)",
+          href: "https://web.archive.org/web/20260125231843/https://aintivirus.ai/",
+        },
+      ],
     },
     {
       slug: "phoenix",
@@ -385,8 +454,8 @@ export const site = {
       summary:
         "Website and store for a smart ring, blood testing, and personalized health protocols.",
       highlights: [
-        "Led frontend: three homepage generations, product pages, and campaigns.",
-        "Assessment quiz and result page that recommends a personal health protocol.",
+        "Led the frontend through three homepage generations, product pages, and campaigns.",
+        "Built the assessment quiz and the result page that recommends a personal health protocol.",
       ],
       stack: ["Next.js 15", "React 19", "Contentful", "Framer Motion"],
       image: {
@@ -405,10 +474,10 @@ export const site = {
       summary:
         "French/English SaaS for employees, contracts, projects, leave, products, and partners; used by Silico in Lyon.",
       highlights: [
-        "Management screens and data-entry workflows across the modules.",
-        "Real-time updates over Socket.IO, i18n, and Google Maps features.",
+        "Built the management screens and data-entry forms for employees, contracts, projects, and leave.",
+        "Added live updates over Socket.IO, French/English support, and Google Maps features.",
       ],
-      stack: ["React", "Redux", "Material UI", "Socket.IO"],
+      stack: ["React", "Redux", "MUI", "Socket.IO"],
       image: {
         src: "/projects/ilico.webp",
         alt: "Ilico sign-in screen for the Silico workspace.",

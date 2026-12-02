@@ -44,9 +44,9 @@ function About() {
       <div className="space-y-4 leading-relaxed text-ink-soft">
         <p>
           I&apos;m a full-stack engineer who started on the frontend and still cares most about
-          what users touch. For 7 years I&apos;ve built SaaS, marketplace, enterprise, and Web3
-          products, and since 2025 I&apos;ve owned them end to end: React and Next.js on the
-          front, Node.js, Supabase, and PostgreSQL behind it.
+          what users touch. For 7 years I&apos;ve built SaaS platforms, marketplaces, enterprise
+          apps, and Web3 products for clients in Australia, New Zealand, Europe, and the US:
+          React and Next.js on the front, Node.js and PostgreSQL behind it.
         </p>
         <p>
           Right now I&apos;m a <span className="font-medium text-ink">{site.now}</span>, where I
