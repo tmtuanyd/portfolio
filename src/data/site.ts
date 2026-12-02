@@ -342,8 +342,17 @@ export const site = {
         "Added search filters and TMDB movie data to the GraphQL API, and fixed how the app handled expired tokens and flaky networks.",
       ],
       stack: ["Next.js", "TypeScript", "Express", "Apollo GraphQL", "MongoDB", "Redis"],
-      links: [],
-      status: "Client product, no public link",
+      image: {
+        src: "/projects/realclixx.webp",
+        alt: "Realclixx homepage as archived in June 2025.",
+        domain: "realclixx.com (archived)",
+      },
+      links: [
+        {
+          label: "Realclixx (archived)",
+          href: "https://web.archive.org/web/20250604165413/https://realclixx.com/",
+        },
+      ],
     },
     {
       slug: "hansefit",
@@ -358,8 +367,12 @@ export const site = {
         "Added a library of marketing materials served from S3 through AWS Amplify.",
       ],
       stack: ["React", "TypeScript", "MUI v5", "DataGrid Pro", "AWS Amplify", "Pimcore (PHP)"],
-      links: [],
-      status: "Private partner portal",
+      image: {
+        src: "/projects/hansefit.webp",
+        alt: "Hansefit partner portal login page.",
+        domain: "partner.hansefit.de",
+      },
+      links: [{ label: "Partner portal", href: "https://partner.hansefit.de" }],
     },
     {
       slug: "webshop",
@@ -376,18 +389,12 @@ export const site = {
       stack: ["Preact", "Razzle (SSR)", "GraphQL", "Auth0", "Stripe"],
       image: {
         src: "/projects/webshop.webp",
-        alt: "Shops.ae storefront, one of the brands served by Webshop 3.0, archived in November 2025.",
-        domain: "shops.ae (archived)",
+        alt: "Webshop.nl homepage, one of the brands served by Webshop 3.0.",
+        domain: "webshop.nl",
       },
       links: [
-        {
-          label: "Shops.ae (archived)",
-          href: "https://web.archive.org/web/20251113000036/https://shops.ae/",
-        },
-        {
-          label: "Webshop.nl (archived)",
-          href: "https://web.archive.org/web/20251202153730/https://webshop.nl/",
-        },
+        { label: "Webshop.nl", href: "https://webshop.nl" },
+        { label: "Shops.ae", href: "https://shops.ae" },
       ],
     },
     {
@@ -402,8 +409,12 @@ export const site = {
         "Created the session explorer on Google Maps and an Excel export, and moved the codebase from JavaScript to TypeScript.",
       ],
       stack: ["React", "TypeScript", "MUI", "Highcharts", "Google Maps", "Firebase"],
-      links: [],
-      status: "Private customer app",
+      image: {
+        src: "/projects/dewiz.webp",
+        alt: "deWiz data website login page.",
+        domain: "data.dewizgolf.com",
+      },
+      links: [{ label: "deWiz data site", href: "https://data.dewizgolf.com" }],
     },
     {
       slug: "lead-visibility",
@@ -418,8 +429,12 @@ export const site = {
         "When Google started wrapping result links in October 2026, kept rankings accurate by matching each result on the site address Google displays.",
       ],
       stack: ["React", "Fastify", "Supabase", "DataForSEO", "Vitest"],
-      links: [],
-      status: "Private client app",
+      image: {
+        src: "/projects/lead-visibility.webp",
+        alt: "Lead Visibility Tool sign-in page.",
+        domain: "lead-visibility-web.onrender.com",
+      },
+      links: [{ label: "Live app", href: "https://lead-visibility-web.onrender.com" }],
     },
     {
       slug: "aintivirus",
