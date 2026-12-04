@@ -49,7 +49,7 @@ function About() {
           React and Next.js on the front, Node.js and PostgreSQL behind it.
         </p>
         <p>
-          Right now I&apos;m a <span className="font-medium text-ink">{site.now}</span>, where I
+          Most recently I was a <span className="font-medium text-ink">{site.latestRole}</span>, where I
           designed a 230+ route API for{" "}
           <a href="https://www.insurevault.co.nz" target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:text-accent">
             InsureVault

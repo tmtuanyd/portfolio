@@ -29,7 +29,7 @@ export const site = {
   phoneHref: "tel:+84346731336",
   location: "Hanoi, Vietnam",
   availability: "Open to opportunities",
-  now: "Senior Full-Stack Engineer at Support Dept. (Australia)",
+  latestRole: "Senior Full-Stack Engineer at Support Dept. (Australia)",
   education:
     "Hanoi University of Science and Technology — Engineer's Degree in Automatic Control (Very Good), 2013–2018",
   social: {
@@ -165,7 +165,7 @@ export const site = {
     {
       company: "Support Dept.",
       title: "Senior Full-Stack Engineer",
-      period: "Jul 2025 – Present",
+      period: "Jul 2025 – Nov 2026",
       place: "Remote, Australia",
       projects: "ReelWork, InsureVault",
       highlights: [
