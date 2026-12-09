@@ -19,7 +19,6 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${site.name} — ${site.role}`,
     description: site.tagline,
-    images: [site.photo],
   },
 };
 

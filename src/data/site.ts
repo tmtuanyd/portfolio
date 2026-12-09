@@ -38,7 +38,7 @@ export const site = {
   },
   metrics: [
     { value: "7", label: "years shipping products" },
-    { value: "10+", label: "products for clients in AU, NZ, Europe, US" },
+    { value: "20+", label: "products for clients in AU, NZ, Europe, US" },
     { value: "230+", label: "API routes designed under one auth contract" },
     { value: "−1.4 MB", label: "first-load JS cut across 14 routes" },
   ],
