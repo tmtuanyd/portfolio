@@ -549,6 +549,30 @@ export const site = {
       ],
     },
     {
+      slug: "counterhand",
+      title: "Counterhand",
+      color: { bg: "#231529", ink: "#ffffff" },
+      category: "AI sales assistant for WhatsApp, Instagram and Messenger",
+      client: "Personal project",
+      summary:
+        "One inbox for three channels. An AI assistant answers customers from the shop's catalogue, books test rides and drafts orders, and hands over when a person is needed.",
+      highlights: [
+        "Code checks every price before a reply goes out, and the assistant has no way to give a discount.",
+        "The team sees each step behind an answer, live, and can take over a chat at any moment.",
+        "The shop and its customers are made up, and the answers are recordings of real model runs. It is built on Meta's documented formats, not yet connected to a real account.",
+      ],
+      stack: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "n8n", "WhatsApp Cloud API", "Claude API"],
+      image: {
+        src: "/projects/counterhand.webp",
+        alt: "Counterhand inbox: an open WhatsApp chat with the assistant's steps, next to the customer's phone.",
+        domain: "counterhand-desk.vercel.app",
+      },
+      links: [
+        { label: "Live demo", href: "https://counterhand-desk.vercel.app" },
+        { label: "Source code", href: "https://github.com/tmtuanyd/counterhand" },
+      ],
+    },
+    {
       slug: "clausebook",
       title: "Clausebook",
       color: { bg: "#ffe04d", ink: "#14161a" },
