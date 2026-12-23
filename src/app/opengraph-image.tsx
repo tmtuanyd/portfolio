@@ -71,8 +71,8 @@ export default async function OpengraphImage() {
 
           <div
             style={{
-              marginTop: 28,
-              fontSize: 100,
+              marginTop: 20,
+              fontSize: 92,
               fontWeight: 600,
               letterSpacing: -4,
               lineHeight: 1,
@@ -80,12 +80,12 @@ export default async function OpengraphImage() {
           >
             {site.name}
           </div>
-          <div style={{ marginTop: 14, fontSize: 46, fontWeight: 600, color: color.accent }}>
+          <div style={{ marginTop: 10, fontSize: 44, fontWeight: 600, color: color.accent }}>
             {site.role}
           </div>
           <div
             style={{
-              marginTop: 20,
+              marginTop: 16,
               maxWidth: 980,
               fontSize: 29,
               lineHeight: 1.4,

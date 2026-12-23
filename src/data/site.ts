@@ -23,9 +23,9 @@ export const site = {
   name: "Tuan Tran",
   role: "Senior Full-Stack Engineer",
   tagline:
-    "I build SaaS platforms, marketplaces, and AI-powered products with React, Next.js, TypeScript, Node.js, and PostgreSQL.",
+    "I build SaaS platforms, marketplaces, and AI-powered products with React, Next.js, and TypeScript, backed by Node.js, NestJS, Python, PostgreSQL, Redis, and AWS.",
   summary:
-    "Senior full-stack engineer with 7 years of building SaaS platforms, marketplaces, enterprise apps, and AI-powered products for international clients. Strongest in React, Next.js, and TypeScript, and comfortable owning the backend in Node.js and PostgreSQL, including multi-tenant architecture, API design, authentication, and cloud integrations. Has shipped production AI features for clients, builds AI agents and document search in own projects, and uses Claude Code and Cursor daily, reviewing and testing every change.",
+    "Senior full-stack engineer with 7 years of building SaaS platforms, marketplaces, enterprise apps, and AI-powered products for international clients. Strongest in React, Next.js, and TypeScript, and comfortable owning the backend: Node.js, NestJS, and Express, REST and GraphQL APIs, PostgreSQL, MongoDB, and Redis, with multi-tenant architecture, authentication, and AWS and Stripe integrations. Has shipped production AI features for clients with the OpenAI API, builds AI agents and document search in own projects with the Claude API, Python, and MCP, and uses Claude Code and Cursor daily, reviewing and testing every change.",
   email: "tmtuanyd@gmail.com",
   cvPdf: "/TuanTranCV.pdf",
   photo: "/tuan-tran-portrait.jpg",

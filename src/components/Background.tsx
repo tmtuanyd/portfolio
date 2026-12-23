@@ -18,16 +18,17 @@ export function Experience() {
           <p>
             I&apos;m a full-stack engineer who started on the frontend and still cares most about
             what users touch. For 7 years I&apos;ve built SaaS platforms, marketplaces, enterprise
-            apps, and AI-powered products, with React and Next.js on the front and Node.js and
-            PostgreSQL behind it.
+            apps, and AI-powered products, with React and Next.js on the front and Node.js, NestJS,
+            PostgreSQL, MongoDB, and Redis behind it.
           </p>
           <p>
             I work AI-first with Claude Code and Cursor, and keep that work honest with review
             checklists and tests. I mentor developers and like working directly with founders.
           </p>
           <p>
-            In my own projects I build AI assistants that ask a person before anything final
-            happens, contract search with checked quotes, and 3D tools for the web.
+            In my own projects I also work in Python and with the Claude API and MCP. I build AI
+            assistants that ask a person before anything final happens, contract search with checked
+            quotes, and 3D tools for the web.
           </p>
           <p>
             <Link
