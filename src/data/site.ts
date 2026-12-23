@@ -594,6 +594,27 @@ export const site = {
       links: [{ label: "Live demo", href: "https://sunpitch.vercel.app" }],
     },
     {
+      slug: "soleira",
+      title: "Soleira",
+      color: { bg: "#b4583c", ink: "#ffffff" },
+      category: "AI phone assistant for estate agencies",
+      client: "Personal project",
+      summary:
+        "An AI assistant answers an estate agency's calls. It writes down what a buyer wants, finds homes that fit and asks for a viewing. An agent approves it or doesn't.",
+      highlights: [
+        "The assistant cannot book anything, and each fact it saves names the caller's line it came from.",
+        "You can set up an agency in any town and give buyers a link to call from their browser, in six languages.",
+        "The sample agency and its four callers are made up, and the answers are recordings of real model runs. New calls need your own Claude API key. No phone line is connected yet.",
+      ],
+      stack: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Python", "FastAPI", "n8n", "Claude API", "MCP"],
+      image: {
+        src: "/projects/soleira.webp",
+        alt: "Soleira: a finished call with the assistant's steps, next to what the caller wants.",
+        domain: "soleira-blue.vercel.app",
+      },
+      links: [{ label: "Live demo", href: "https://soleira-blue.vercel.app" }],
+    },
+    {
       slug: "clausebook",
       title: "Clausebook",
       color: { bg: "#ffe04d", ink: "#14161a" },
