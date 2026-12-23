@@ -26,6 +26,10 @@ export function Experience() {
             checklists and tests. I mentor developers and like working directly with founders.
           </p>
           <p>
+            In my own projects I build AI assistants that ask a person before anything final
+            happens, contract search with checked quotes, and 3D tools for the web.
+          </p>
+          <p>
             <Link
               href="/cv"
               className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:text-accent"
@@ -38,7 +42,7 @@ export function Experience() {
       <ol className="border-t border-line lg:col-span-7">
         {site.experience.map((job, index) => (
           <li key={`${job.company}-${job.period}`} className="border-b border-line">
-            <details open={index === 0} className="disclosure group">
+            <details open={index < 2} className="disclosure group">
               <summary className="flex cursor-pointer items-baseline gap-4 py-4 focus-visible:outline-2 focus-visible:outline-accent">
                 <span className="grow sm:flex sm:items-baseline sm:justify-between sm:gap-6">
                   <span className="block">
