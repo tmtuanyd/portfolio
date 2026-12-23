@@ -44,82 +44,82 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="mb-16 scroll-mt-16 lg:scroll-mt-24" aria-label="Contact">
-      <div className="sticky top-0 z-20 -mx-6 mb-6 bg-bg/85 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only">
-        <h2 className="text-xs font-semibold tracking-[0.18em] text-ink uppercase">Contact</h2>
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className="grid gap-8 lg:grid-cols-12 lg:gap-14"
+    >
+      <div className="lg:col-span-5">
+        <h2 id="contact-title" className="text-2xl font-semibold tracking-tight text-ink">
+          Have a product worth building? Let&apos;s talk.
+        </h2>
+        <p className="mt-4 max-w-prose leading-relaxed text-ink-soft">
+          I&apos;m open to senior full-stack and frontend roles and to freelance projects, with
+          teams and founders anywhere. Email me at{" "}
+          <a href={`mailto:${site.email}`} className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:text-accent">
+            {site.email}
+          </a>{" "}
+          or send a message here.
+        </p>
       </div>
-      <h3 className="text-2xl font-semibold tracking-tight text-ink">
-        Have a product worth building? Let&apos;s talk.
-      </h3>
-      <p className="mt-3 leading-relaxed text-ink-soft">
-        I&apos;m open to senior full-stack and frontend roles and to freelance projects, with
-        teams and founders anywhere. Email me at{" "}
-        <a href={`mailto:${site.email}`} className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:text-accent">
-          {site.email}
-        </a>{" "}
-        or send a message here.
-      </p>
-      <div className="mt-8">
-        <form onSubmit={onSubmit} className="space-y-5 rounded-xl border border-line bg-bg-elevated p-5 md:p-6">
-              <label className="block">
-                <span className="font-mono text-[11px] tracking-[0.16em] text-ink-faint uppercase">
-                  Name
-                </span>
-                <input
-                  name="name"
-                  required
-                  disabled={status === "loading"}
-                  className="mt-2 w-full rounded-lg border border-line bg-bg-elevated px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-accent disabled:opacity-60"
-                  placeholder="Your name"
-                />
-              </label>
-              <label className="block">
-                <span className="font-mono text-[11px] tracking-[0.16em] text-ink-faint uppercase">
-                  Email
-                </span>
-                <input
-                  name="email"
-                  type="email"
-                  required
-                  disabled={status === "loading"}
-                  className="mt-2 w-full rounded-lg border border-line bg-bg-elevated px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-accent disabled:opacity-60"
-                  placeholder="you@company.com"
-                />
-              </label>
-              <label className="block">
-                <span className="font-mono text-[11px] tracking-[0.16em] text-ink-faint uppercase">
-                  Message
-                </span>
-                <textarea
-                  name="message"
-                  required
-                  rows={5}
-                  disabled={status === "loading"}
-                  className="mt-2 w-full resize-y rounded-lg border border-line bg-bg-elevated px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-accent disabled:opacity-60"
-                  placeholder="Tell me about the product, timeline, or role."
-                />
-              </label>
-              <button
-                type="submit"
-                disabled={status === "loading"}
-                className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-bg transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70"
-              >
-                {status === "loading" ? "Sending…" : "Send message"}{" "}
-                <span className="link-arrow">→</span>
-              </button>
+      <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+        <label className="block">
+          <span className="text-sm font-medium text-ink">
+            Name
+          </span>
+          <input
+            name="name"
+            required
+            disabled={status === "loading"}
+            className="mt-2 w-full rounded-lg border border-line-strong bg-bg-elevated px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-accent disabled:opacity-60"
+            placeholder="Your name"
+          />
+        </label>
+        <label className="block">
+          <span className="text-sm font-medium text-ink">
+            Email
+          </span>
+          <input
+            name="email"
+            type="email"
+            required
+            disabled={status === "loading"}
+            className="mt-2 w-full rounded-lg border border-line-strong bg-bg-elevated px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-accent disabled:opacity-60"
+            placeholder="you@company.com"
+          />
+        </label>
+        <label className="block sm:col-span-2">
+          <span className="text-sm font-medium text-ink">
+            Message
+          </span>
+          <textarea
+            name="message"
+            required
+            rows={5}
+            disabled={status === "loading"}
+            className="mt-2 w-full resize-y rounded-lg border border-line-strong bg-bg-elevated px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-accent disabled:opacity-60"
+            placeholder="Tell me about the product, timeline, or role."
+          />
+        </label>
+        <button
+          type="submit"
+          disabled={status === "loading"}
+          className="inline-flex items-center justify-self-start rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-bg transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
+        >
+          {status === "loading" ? "Sending…" : "Send message"}
+        </button>
 
-              {status === "success" && (
-                <p className="font-mono text-xs text-accent">
-                  Message sent. I&apos;ll get back to you soon.
-                </p>
-              )}
-              {status === "error" && (
-                <p className="font-mono text-xs text-warm">
-                  {error || "Something went wrong. Please try again."}
-                </p>
-              )}
-            </form>
-      </div>
+        {status === "success" && (
+          <p role="status" className="text-sm text-accent sm:col-span-2">
+            Message sent. I&apos;ll get back to you soon.
+          </p>
+        )}
+        {status === "error" && (
+          <p role="alert" className="text-sm text-warm sm:col-span-2">
+            {error || "Something went wrong. Please try again."}
+          </p>
+        )}
+      </form>
     </section>
   );
 }

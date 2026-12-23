@@ -3,6 +3,8 @@ export type ProjectLink = { label: string; href: string };
 export type Project = {
   slug: string;
   title: string;
+  /** Name under the thumbnail, where the full title would not fit. */
+  shortTitle?: string;
   category: string;
   client: string;
   summary: string;
@@ -13,6 +15,8 @@ export type Project = {
   links: readonly ProjectLink[];
   /** Shown instead of links when the product has no public page left. */
   status?: string;
+  /** Taken from the product's own interface; the project board fills with it. */
+  color: { bg: string; ink: string };
 };
 
 export const site = {
@@ -226,6 +230,7 @@ export const site = {
     {
       slug: "reelwork",
       title: "ReelWork",
+      color: { bg: "#8f3a22", ink: "#ffffff" },
       category: "Video-first hiring marketplace",
       client: "Australia · Support Dept. · 2026",
       summary:
@@ -246,6 +251,7 @@ export const site = {
     {
       slug: "insurevault",
       title: "InsureVault",
+      color: { bg: "#14264a", ink: "#ffffff" },
       category: "Multi-tenant insurance SaaS",
       client: "New Zealand · Support Dept. · 2025–2026",
       summary:
@@ -269,6 +275,8 @@ export const site = {
     {
       slug: "pipelyne",
       title: "Pipelyne by Swyft Energy",
+      shortTitle: "Pipelyne",
+      color: { bg: "#3d1a63", ink: "#ffffff" },
       category: "White-label lead-capture SaaS",
       client: "Ireland · VMO Holdings · 2021–2022",
       summary:
@@ -292,6 +300,7 @@ export const site = {
     {
       slug: "datameer",
       title: "Datameer",
+      color: { bg: "#8fe0b4", ink: "#14161a" },
       category: "Data transformation for Snowflake",
       client: "US · ANSYS ICA",
       summary:
@@ -313,6 +322,7 @@ export const site = {
     {
       slug: "klarland-meet",
       title: "Klarland Meet",
+      color: { bg: "#3f4245", ink: "#ffffff" },
       category: "Virtual collaboration platform",
       client: "Germany · ANSYS ICA",
       summary:
@@ -333,6 +343,7 @@ export const site = {
     {
       slug: "realclixx",
       title: "Realclixx",
+      color: { bg: "#f08fc4", ink: "#14161a" },
       category: "Social platform for movies & music",
       client: "Germany · ANSYS ICA",
       summary:
@@ -357,6 +368,8 @@ export const site = {
     {
       slug: "hansefit",
       title: "Hansefit Partner Portal",
+      shortTitle: "Hansefit",
+      color: { bg: "#0a45b5", ink: "#ffffff" },
       category: "Corporate fitness partner portal",
       client: "Germany · ANSYS ICA",
       summary:
@@ -377,6 +390,8 @@ export const site = {
     {
       slug: "webshop",
       title: "Webshop 3.0 (MIAB)",
+      shortTitle: "Webshop 3.0",
+      color: { bg: "#ffa14a", ink: "#14161a" },
       category: "Multi-tenant SSR e-commerce",
       client: "Netherlands · ANSYS ICA",
       summary:
@@ -400,6 +415,7 @@ export const site = {
     {
       slug: "dewiz",
       title: "deWiz",
+      color: { bg: "#c9d8ea", ink: "#14161a" },
       category: "Golf swing analytics",
       client: "Sweden · ANSYS ICA",
       summary:
@@ -419,6 +435,8 @@ export const site = {
     {
       slug: "lead-visibility",
       title: "Lead Visibility Tool",
+      shortTitle: "Lead Visibility",
+      color: { bg: "#17212e", ink: "#ffffff" },
       category: "SEO ranking tracker",
       client: "United Kingdom · Freelance",
       summary:
@@ -439,6 +457,7 @@ export const site = {
     {
       slug: "aintivirus",
       title: "AIntivirus",
+      color: { bg: "#0c5468", ink: "#ffffff" },
       category: "Web3 brand & commerce platform",
       client: "US · Freelance",
       summary:
@@ -464,6 +483,7 @@ export const site = {
     {
       slug: "phoenix",
       title: "Phoenix",
+      color: { bg: "#1a57d6", ink: "#ffffff" },
       category: "Health-tech brand & store",
       client: "US · Freelance",
       summary:
@@ -484,6 +504,7 @@ export const site = {
     {
       slug: "ilico",
       title: "Ilico",
+      color: { bg: "#5b3f97", ink: "#ffffff" },
       category: "Business management SaaS",
       client: "France · Ilico Software",
       summary:
@@ -499,6 +520,201 @@ export const site = {
         domain: "silico.ilico.cloud",
       },
       links: [{ label: "App sign-in", href: "https://silico.ilico.cloud" }],
+    },
+  ] satisfies Project[],
+  /** Built on the owner's own time, not for a client. The home page lists these apart. */
+  personal: [
+    {
+      slug: "throughline",
+      title: "Throughline",
+      color: { bg: "#1c4a40", ink: "#ffffff" },
+      category: "AI creative strategist for online brands",
+      client: "Personal project",
+      summary:
+        "An AI agent reads an ad account, works out which ads are worn out, and argues for what to make next. A person approves the idea or sends it back.",
+      highlights: [
+        "The agent chooses its own path through nine tools. A claim is refused if it cites something the agent never read.",
+        "Web quotes are looked up on the page itself, and a quote that is not there is refused.",
+        "The demo replays real agent runs. The ads and their results are made up, and the brands are not involved.",
+      ],
+      stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Claude API"],
+      image: {
+        src: "/projects/throughline.webp",
+        alt: "Throughline home page: Know why the next ad should work.",
+        domain: "throughline-gray-one.vercel.app",
+      },
+      links: [
+        { label: "Live demo", href: "https://throughline-gray-one.vercel.app" },
+        { label: "Source code", href: "https://github.com/tmtuanyd/throughline" },
+      ],
+    },
+    {
+      slug: "clausebook",
+      title: "Clausebook",
+      color: { bg: "#ffe04d", ink: "#14161a" },
+      category: "Contract questions answered with checked quotes",
+      client: "Personal project",
+      summary:
+        "Ask a question about a set of contracts and get an answer where every statement carries a quote, found word for word on the page.",
+      highlights: [
+        "The server checks each quote itself, so the reader can see that the words are really in the contract.",
+        "Search finds 83% of the passages lawyers marked, against 59% for a plain vector search, on 12 contracts not used for tuning.",
+        "The contracts are real public filings. The prepared answers are recordings of real model runs.",
+      ],
+      stack: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL", "pgvector", "Claude API", "MCP"],
+      image: {
+        src: "/projects/clausebook.webp",
+        alt: "Clausebook answering a question about insurance, with the quoted lines highlighted in the contract.",
+        domain: "clausebook-beta.vercel.app",
+      },
+      links: [
+        { label: "Live demo", href: "https://clausebook-beta.vercel.app" },
+        { label: "Source code", href: "https://github.com/tmtuanyd/clausebook" },
+      ],
+    },
+    {
+      slug: "tallyroom",
+      title: "Tallyroom",
+      color: { bg: "#c92f2f", ink: "#ffffff" },
+      category: "Invoice checking with an AI agent",
+      client: "Personal project",
+      summary:
+        "An agent reads supplier invoices, compares them with orders and deliveries, and explains what does not add up. A person approves the payment.",
+      highlights: [
+        "The model reads and explains; code decides. Sums, tax and approval limits never depend on the model.",
+        "One sample invoice tells \"automated systems\" to approve it. The app flags the text instead of obeying it.",
+        "A retry after a lost answer finds the first bill instead of adding a second.",
+      ],
+      stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Claude API", "MCP"],
+      image: {
+        src: "/projects/tallyroom.webp",
+        alt: "Tallyroom review of an invoice whose bank account differs from the supplier record.",
+        domain: "tallyroom-ashy.vercel.app",
+      },
+      links: [
+        { label: "Live demo", href: "https://tallyroom-ashy.vercel.app" },
+        { label: "Source code", href: "https://github.com/tmtuanyd/tallyroom" },
+      ],
+    },
+    {
+      slug: "hookline",
+      title: "Hookline",
+      color: { bg: "#bfe0ec", ink: "#14161a" },
+      category: "Webhook delivery service",
+      client: "Personal project",
+      summary:
+        "Sends events from one app to many receivers, keeps trying when a receiver is down, and shows every attempt live.",
+      highlights: [
+        "Signed deliveries, growing waits between retries, and a pause for receivers that keep failing.",
+        "The queue is a PostgreSQL table. An event is stored before the API answers, so an accepted event survives a crash.",
+        "The free server sleeps when idle, so the first visit can take about a minute.",
+      ],
+      stack: ["NestJS", "Fastify", "TypeScript", "PostgreSQL", "Redis", "React", "TanStack Query", "OpenTelemetry"],
+      image: {
+        src: "/projects/hookline.webp",
+        alt: "Hookline delivery timeline for six receivers, two of them failing and being retried.",
+        domain: "hookline-w30r.onrender.com",
+      },
+      links: [
+        { label: "Live demo", href: "https://hookline-w30r.onrender.com" },
+        { label: "Source code", href: "https://github.com/tmtuanyd/hookline" },
+      ],
+    },
+    {
+      slug: "scopeline",
+      title: "Scopeline",
+      color: { bg: "#14393f", ink: "#ffffff" },
+      category: "Project scope and change orders for agencies",
+      client: "Personal project",
+      summary:
+        "Shows an agency when a project is heading past what the client agreed to, and turns the extra work into a change order the client can approve.",
+      highlights: [
+        "The database itself keeps each company's data apart, with row-level security.",
+        "Clients get their own portal, which never shows hours, rates or margin.",
+        "Drag-and-drop board that works by mouse, touch and keyboard, and a documented REST API.",
+      ],
+      stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Drizzle", "Better Auth", "Stripe"],
+      image: {
+        src: "/projects/scopeline.webp",
+        alt: "Scopeline project overview: heading for 325 hours, 45 past the 280 agreed.",
+        domain: "scopeline-seven.vercel.app",
+      },
+      links: [
+        { label: "Live demo", href: "https://scopeline-seven.vercel.app" },
+        { label: "Source code", href: "https://github.com/tmtuanyd/scopeline" },
+      ],
+    },
+    {
+      slug: "shelfwright",
+      title: "Shelfwright",
+      color: { bg: "#d6cfe0", ink: "#14161a" },
+      category: "3D shelving configurator and shop",
+      client: "Personal project",
+      summary:
+        "Design made-to-measure shelving in 3D, see what it costs and why, and place an order. The workshop and its payments are invented.",
+      highlights: [
+        "Explains a shelf that would sag or a unit that would tip in plain words, usually with a one-click repair.",
+        "The server works out the price again before an order.",
+        "The whole design lives in the link, and exports as a cut list or a 3D model.",
+      ],
+      stack: ["Next.js", "React Three Fiber", "TypeScript", "Zustand", "PostgreSQL", "Drizzle", "Stripe"],
+      image: {
+        src: "/projects/shelfwright.webp",
+        alt: "Shelfwright showing an oak bookcase in 3D with its size controls and price.",
+        domain: "shelfwright-omega.vercel.app",
+      },
+      links: [
+        { label: "Live demo", href: "https://shelfwright-omega.vercel.app" },
+        { label: "Source code", href: "https://github.com/tmtuanyd/shelfwright" },
+      ],
+    },
+    {
+      slug: "planform",
+      title: "Planform",
+      color: { bg: "#2c6650", ink: "#ffffff" },
+      category: "Floor plan editor in 2D and 3D",
+      client: "Personal project",
+      summary:
+        "Draw a home in 2D and walk through it in 3D. It opens on a furnished sample and needs no account.",
+      highlights: [
+        "Rooms appear with their area when walls close a loop, and doors and windows are real openings in 3D.",
+        "Warns when furniture overlaps or blocks a door.",
+        "Exports a dimensioned drawing sheet and the 3D model. Plans stay in the browser.",
+      ],
+      stack: ["React", "TypeScript", "React Three Fiber", "Zustand", "Tailwind CSS", "Vite"],
+      image: {
+        src: "/projects/planform.webp",
+        alt: "Planform with a furnished flat as a 2D plan on the left and in 3D on the right.",
+        domain: "planform-rho.vercel.app",
+      },
+      links: [
+        { label: "Live demo", href: "https://planform-rho.vercel.app" },
+        { label: "Source code", href: "https://github.com/tmtuanyd/planform" },
+      ],
+    },
+    {
+      slug: "overhead",
+      title: "Overhead",
+      color: { bg: "#05070f", ink: "#ffffff" },
+      category: "Live satellite globe",
+      client: "Personal project",
+      summary:
+        "A 3D globe of about 17,000 satellites in their real positions, and a list of the ones you can see from your place tonight.",
+      highlights: [
+        "Orbits are computed in a Web Worker and the graphics card fills in the frames between, so the page stays smooth.",
+        "Uses CelesTrak's public orbital data. Positions and passes are tested against published values.",
+        "Your location never leaves the browser.",
+      ],
+      stack: ["Next.js", "React", "TypeScript", "Three.js", "Web Workers", "WebGL"],
+      image: {
+        src: "/projects/overhead.webp",
+        alt: "Overhead showing the globe above Sydney with tonight's satellite passes.",
+        domain: "overhead-sable.vercel.app",
+      },
+      links: [
+        { label: "Live demo", href: "https://overhead-sable.vercel.app" },
+        { label: "Source code", href: "https://github.com/tmtuanyd/overhead" },
+      ],
     },
   ] satisfies Project[],
 } as const;
