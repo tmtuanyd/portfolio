@@ -18,8 +18,8 @@ export function Experience() {
           <p>
             I&apos;m a full-stack engineer who started on the frontend and still cares most about
             what users touch. For 7 years I&apos;ve built SaaS platforms, marketplaces, enterprise
-            apps, and Web3 products, with React and Next.js on the front and Node.js and PostgreSQL
-            behind it.
+            apps, and AI-powered products, with React and Next.js on the front and Node.js and
+            PostgreSQL behind it.
           </p>
           <p>
             I work AI-first with Claude Code and Cursor, and keep that work honest with review
