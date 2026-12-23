@@ -16,7 +16,7 @@ const groups: readonly {
   },
   {
     title: "Personal projects",
-    note: "My own, not for clients. All have a live demo and public code.",
+    note: "My own, not for clients. All have a live demo, and most have public code.",
     projects: site.personal,
   },
 ];

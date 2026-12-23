@@ -573,6 +573,27 @@ export const site = {
       ],
     },
     {
+      slug: "sunpitch",
+      title: "Sunpitch",
+      color: { bg: "#7ab8ec", ink: "#14161a" },
+      category: "Rooftop solar design and advice in 3D",
+      client: "Personal project",
+      summary:
+        "Enter an address and a power bill, build the roof in 3D and see the shadows move. The site advises a system size with its cost and payback, in English and Vietnamese.",
+      highlights: [
+        "Roofs come from a sample house or from up to 60 buildings picked on a satellite map.",
+        "The advised size is the smallest that reaches 95% of the best gain over 25 years. Sun and temperature data are NASA averages for the address.",
+        "Prices are public list prices and averages, not quotes. AI also measures a house from photos or plans; the demo shows one recorded reading.",
+      ],
+      stack: ["React", "TypeScript", "Three.js", "MapLibre", "Tailwind CSS", "Vite", "Claude Agent SDK"],
+      image: {
+        src: "/projects/sunpitch.webp",
+        alt: "Sunpitch: a narrow city house in 3D with panels on its roof and the sun's path, next to the advised system size.",
+        domain: "sunpitch.vercel.app",
+      },
+      links: [{ label: "Live demo", href: "https://sunpitch.vercel.app" }],
+    },
+    {
       slug: "clausebook",
       title: "Clausebook",
       color: { bg: "#ffe04d", ink: "#14161a" },
