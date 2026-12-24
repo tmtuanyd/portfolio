@@ -217,9 +217,9 @@ export const site = {
       title: "Full-Stack and AI Engineer",
       period: "Dec 2026 – Present",
       place: "My own, not for clients",
-      projects: "Soleira, Counterhand, Sunpitch, Clausebook, Tallyroom, Hookline and five more",
+      projects: "Storypole, Soleira, Counterhand, Sunpitch, Clausebook, Tallyroom, Hookline and five more",
       highlights: [
-        "Built and deployed eleven web apps, from AI assistants and a webhook delivery service to 3D design tools.",
+        "Built and deployed twelve web apps, from a job book for builders and AI assistants to a webhook delivery service and 3D design tools.",
         "Designed AI agents that propose while a person decides: they answer calls and chats, check invoices and draft orders, and code verifies prices, sums and quotes.",
         "Added Python and FastAPI to my stack for contract search and home matching, and connected apps through MCP servers and n8n.",
         "Built them with Claude Code. The public repositories have tests, CI and written design decisions.",
@@ -586,6 +586,27 @@ export const site = {
   ] satisfies Project[],
   /** Built on the owner's own time, not for a client. The home page lists these apart, the most complex first. */
   personal: [
+    {
+      slug: "storypole",
+      title: "Storypole",
+      color: { bg: "#f3b52f", ink: "#14161a" },
+      category: "Job management for construction companies",
+      client: "Personal project",
+      summary:
+        "A builder measures the drawing, prices the job and sends a proposal the client signs online. The budget, change orders, invoices and client portal then run from the same job.",
+      highlights: [
+        "Many companies share one database, and PostgreSQL itself keeps each company's rows apart.",
+        "On the front page you can drag a wall and watch the estimate change. It uses the same pricing code as the app.",
+        "A new company asks for access and I approve it. The free server sleeps when idle, so the first visit can take about a minute.",
+      ],
+      stack: ["Next.js", "React", "TypeScript", "NestJS", "Fastify", "PostgreSQL", "Drizzle", "MUI", "Cloudflare R2", "Playwright"],
+      image: {
+        src: "/projects/storypole.webp",
+        alt: "Storypole's front page: a floor plan with a wall you can drag, next to the estimate it changes.",
+        domain: "storypole-qpu3.onrender.com",
+      },
+      links: [{ label: "Live app", href: "https://storypole-qpu3.onrender.com" }],
+    },
     {
       slug: "soleira",
       title: "Soleira",
