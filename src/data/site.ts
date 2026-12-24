@@ -595,11 +595,12 @@ export const site = {
       summary:
         "A builder measures the drawing, prices the job and sends a proposal the client signs online. The budget, change orders, invoices and client portal then run from the same job.",
       highlights: [
-        "Many companies share one database, and PostgreSQL itself keeps each company's rows apart.",
-        "On the front page you can drag a wall and watch the estimate change. It uses the same pricing code as the app.",
-        "A new company asks for access and I approve it. The free server sleeps when idle, so the first visit can take about a minute.",
+        "Crews write photos, logs and hours without a connection. The phone sends them later, and each one is saved once however often it arrives.",
+        "Claude can draft an estimate: it marks the work on the drawing, the app does the measuring, and a person approves each line. Each company connects its own Claude account. So far it has only run against a test stand-in.",
+        "PostgreSQL itself keeps each company's rows apart. An owner brings lists from Excel, and can download everything or close the company.",
+        "On the front page you can drag a wall and watch the estimate change. A new company asks for access and I approve it. The free server sleeps when idle, so the first visit can take about a minute.",
       ],
-      stack: ["Next.js", "React", "TypeScript", "NestJS", "Fastify", "PostgreSQL", "Drizzle", "MUI", "Cloudflare R2", "Playwright"],
+      stack: ["Next.js", "React", "TypeScript", "NestJS", "Fastify", "PostgreSQL", "Drizzle", "Claude API", "MUI", "Cloudflare R2", "Playwright"],
       image: {
         src: "/projects/storypole.webp",
         alt: "Storypole's front page: a floor plan with a wall you can drag, next to the estimate it changes.",
