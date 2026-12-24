@@ -595,13 +595,16 @@ export const site = {
       category: "Job management for construction companies",
       client: "Personal project",
       summary:
-        "A builder measures the drawing, prices the job and sends a proposal the client signs online. The budget, change orders, invoices and client portal then run from the same job.",
+        "For builders who keep each job in spreadsheets, paper and chats. They measure the drawing, price the job and send a proposal the client signs online. Budget, change orders, invoices and the client's own page then run from that same job.",
       highlights: [
-        "Crews write photos, logs and hours without a connection. The phone sends them later, and each one is saved once however often it arrives.",
-        "Claude can draft an estimate: it marks the work on the drawing, the app does the measuring, and a person approves each line. Each company connects its own Claude account. So far it has only run against a test stand-in.",
-        "PostgreSQL itself keeps each company's rows apart. An owner brings lists from Excel, and can download everything or close the company.",
-        "On the front page you can drag a wall and watch the estimate change. A new company asks for access and I approve it. The free server sleeps when idle, so the first visit can take about a minute.",
+        "The budget shows what was planned, ordered, spent and left for each part of the work. Clients can pay an invoice in parts, and a mistake can be changed or voided.",
+        "The first page lists who needs a call today, such as a late invoice or an unanswered proposal, with the message already written.",
+        "Crews write photos, logs and hours without a connection. The phone sends them later, and each one is saved once.",
+        "Claude can draft an estimate: it marks the drawing, the app does the measuring, and a person approves each line. So far this has only run against a test stand-in.",
+        "PostgreSQL itself keeps each company's rows apart, and field staff never receive prices.",
       ],
+      tryIt:
+        "Drag a wall on the front page and watch the estimate change. No account needed. To run your own jobs, ask for access and I approve it. The free server sleeps when idle, so the first visit can take about a minute.",
       stack: ["Next.js", "React", "TypeScript", "NestJS", "Fastify", "PostgreSQL", "Drizzle", "Claude API", "MUI", "Cloudflare R2", "Playwright"],
       image: {
         src: "/projects/storypole.webp",
