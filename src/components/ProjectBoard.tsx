@@ -70,6 +70,11 @@ function Details({ project, headingId }: { project: Project; headingId?: string 
           <li key={item}>{item}</li>
         ))}
       </ul>
+      {project.tryIt && (
+        <p className="mt-3 text-sm leading-relaxed text-pretty lg:leading-normal">
+          <span className="font-semibold">Try it.</span> {project.tryIt}
+        </p>
+      )}
       <p className="mt-3 text-sm">
         <span className="font-semibold">Built with</span> {project.stack.join(", ")}
       </p>

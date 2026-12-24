@@ -9,6 +9,8 @@ export type Project = {
   client: string;
   summary: string;
   highlights: readonly string[];
+  /** How to start using it, and what a visitor should know first. */
+  tryIt?: string;
   stack: readonly string[];
   /** Screenshot of the live product, taken from its public site. */
   image?: { src: string; alt: string; domain: string };
@@ -615,12 +617,15 @@ export const site = {
       category: "AI phone assistant for estate agencies",
       client: "Personal project",
       summary:
-        "An AI assistant answers an estate agency's calls. It writes down what a buyer wants, finds homes that fit and asks for a viewing. An agent approves it or doesn't.",
+        "For estate agencies that cannot answer every call. An AI assistant picks up, writes down what the buyer wants, finds homes that fit and asks for a viewing. An agent approves it or doesn't.",
       highlights: [
-        "The assistant cannot book anything, and each fact it saves names the caller's line it came from.",
-        "You can set up an agency in any town and give buyers a link to call from their browser, in six languages.",
-        "The sample agency and its four callers are made up, and the answers are recordings of real model runs. New calls need your own Claude API key. No phone line is connected yet.",
+        "Each suggested home comes with reasons for and against, and one that breaks a must-have is left out.",
+        "The buyer gets a private page with their viewings and homes, and no time can be booked twice.",
+        "Buyers call from their browser through a link, in six languages. No phone line is connected yet.",
+        "Every fact it saves points to the caller's own words. In France, England and Wales, asking prices are compared with recorded sales.",
       ],
+      tryIt:
+        "Answer four recorded calls at a made-up agency, or set up your own in any town for a week. No account needed. New calls need your own Claude API key.",
       stack: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Python", "FastAPI", "n8n", "Claude API", "MCP"],
       image: {
         src: "/projects/soleira.webp",
@@ -636,12 +641,15 @@ export const site = {
       category: "AI sales assistant for WhatsApp, Instagram and Messenger",
       client: "Personal project",
       summary:
-        "One inbox for three channels. An AI assistant answers customers from the shop's catalogue, books test rides and drafts orders, and hands over when a person is needed.",
+        "For shops that sell through chat. WhatsApp, Instagram and Messenger arrive in one inbox, and an AI assistant answers from the shop's own catalogue until a person is needed.",
       highlights: [
-        "Code checks every price before a reply goes out, and the assistant has no way to give a discount.",
-        "The team sees each step behind an answer, live, and can take over a chat at any moment.",
-        "The shop and its customers are made up, and the answers are recordings of real model runs. It is built on Meta's documented formats, not yet connected to a real account.",
+        "Finds out what a customer wants, books visits and drafts orders, which a person confirms.",
+        "Every price is checked before a reply goes out, and the assistant has no way to give a discount.",
+        "Answers price questions under Instagram posts, then carries on in a private message.",
+        "The team sees each step live, can take over any chat, and follows leads, answer times and sales.",
       ],
+      tryIt:
+        "You get your own copy of a made-up e-bike shop, without an account. Send a customer's messages and watch the inbox. The answers are recorded model runs, and no real Meta account has been connected yet.",
       stack: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "n8n", "WhatsApp Cloud API", "Claude API"],
       image: {
         src: "/projects/counterhand.webp",
@@ -660,19 +668,25 @@ export const site = {
       category: "3D design, quotes and customers for solar installers",
       client: "Personal project",
       summary:
-        "An installer builds the customer's roof in 3D, places the panels and sends a link. The customer sees their own house, the savings and the price on a phone, and accepts there. Homeowners get a free site to plan and check a system themselves.",
+        "For solar installers who want customers to see the result before they decide. Build the roof in 3D, place the panels and send a link. The customer sees their own house, the savings and the price, and accepts on the phone.",
       highlights: [
-        "Roofs come from sample houses or a satellite map: flat, gabled or hipped. Panels keep clear of skylights and tanks, shade is counted, and single panels can be dragged.",
-        "Each company has its own price list with Excel import, ready packages, staff accounts and a public page. A sent quote can never change, and cost prices reach the owner only.",
-        "Works in Vietnamese, English and Chinese. I open company accounts on request. Savings are estimates from NASA sun data and Vietnam's power prices.",
+        "Roofs from sample houses or a satellite map: flat, gabled or hipped. Panels keep clear of skylights and tanks, and shade is counted.",
+        "Your own price list with Excel import, ready packages, staff accounts and a public page where customers ask for a quote.",
+        "A sent quote never changes, and cost prices are for the owner only.",
+        "Homeowners can plan a system and check an installer's quote. In Vietnamese, English and Chinese, with savings estimated from NASA sun data and Vietnam's power prices.",
       ],
+      tryIt:
+        "Open the sample quote and accept it, or plan your own roof, without an account. To use it in your company, write to me and I will open one for you.",
       stack: ["React", "TypeScript", "Three.js", "MapLibre", "Hono", "PostgreSQL", "Drizzle", "TanStack Query", "Tailwind CSS", "Vite"],
       image: {
         src: "/projects/sunpitch-quote.webp",
         alt: "Sunpitch: the quote a customer opens from a link, with their house and its panels in 3D, the yearly savings and a button to accept.",
         domain: "sunpitch.vercel.app",
       },
-      links: [{ label: "Live demo", href: "https://sunpitch.vercel.app" }],
+      links: [
+        { label: "Sample quote", href: "https://sunpitch.vercel.app/sample-quote" },
+        { label: "Live demo", href: "https://sunpitch.vercel.app" },
+      ],
     },
     {
       slug: "clausebook",
@@ -681,12 +695,15 @@ export const site = {
       category: "Contract questions answered with checked quotes",
       client: "Personal project",
       summary:
-        "Ask a question about a set of contracts and get an answer where every statement carries a quote, found word for word on the page.",
+        "For anyone who has to find something in a long contract and be sure of it. Ask a question, and every statement in the answer carries a quote that opens highlighted on the page.",
       highlights: [
-        "The server checks each quote itself, so the reader can see that the words are really in the contract.",
+        "The server compares each quote with the contract. A statement without a real quote is held back.",
+        "Review twenty contracts against eight topics, correct the findings and download them as a table.",
+        "Add your own PDF. Only you can see it, and it is deleted after 24 hours.",
         "Search finds 83% of the passages lawyers marked, against 59% for a plain vector search, on 12 contracts not used for tuning.",
-        "The contracts are real public filings. The prepared answers are recordings of real model runs.",
       ],
+      tryIt:
+        "No account needed. The contracts are real public filings and the prepared answers are recordings. New questions find the passages; written answers need the app run with a Claude API key.",
       stack: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL", "pgvector", "Claude API", "MCP"],
       image: {
         src: "/projects/clausebook.webp",
@@ -705,12 +722,15 @@ export const site = {
       category: "Invoice checking with an AI agent",
       client: "Personal project",
       summary:
-        "An agent reads supplier invoices, compares them with orders and deliveries, and explains what does not add up. A person approves the payment.",
+        "For finance teams that check supplier invoices by hand. An AI agent reads each invoice, compares it with the order and the delivery, explains what does not add up and prepares the entry. A person approves it.",
       highlights: [
-        "The model reads and explains; code decides. Sums, tax and approval limits never depend on the model.",
-        "One sample invoice tells \"automated systems\" to approve it. The app flags the text instead of obeying it.",
-        "A retry after a lost answer finds the first bill instead of adding a second.",
+        "Finds wrong prices, missing goods, duplicates, wrong currencies and changed bank accounts.",
+        "Shows each finding on the invoice itself. Correct a value and every check runs again.",
+        "Code decides sums, tax and approval limits, so text in an invoice cannot talk its way through.",
+        "Keeps a log of who did what, and a retry finds the first bill instead of adding a second.",
       ],
+      tryIt:
+        "Open an inbox of thirteen sample invoices, without an account, and press R to watch the agent work. The companies are made up, the runs are recordings, and you cannot upload your own invoices yet.",
       stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Claude API", "MCP"],
       image: {
         src: "/projects/tallyroom.webp",
@@ -729,12 +749,15 @@ export const site = {
       category: "Webhook delivery service",
       client: "Personal project",
       summary:
-        "Sends events from one app to many receivers, keeps trying when a receiver is down, and shows every attempt live.",
+        "For developers whose app has to tell other systems that something happened. Send Hookline one event. It signs it, delivers it to every receiver and keeps trying when one is down.",
       highlights: [
-        "Signed deliveries, growing waits between retries, and a pause for receivers that keep failing.",
-        "The queue is a PostgreSQL table. An event is stored before the API answers, so an accepted event survives a crash.",
-        "The free server sleeps when idle, so the first visit can take about a minute.",
+        "Shows every attempt live, and lets you replay what failed: one, several or all.",
+        "Waits longer between retries, and pauses receivers that keep failing.",
+        "Stores an event before the API answers, so an accepted event survives a crash.",
+        "Comes with a typed SDK, an API reference and signatures in the Standard Webhooks format.",
       ],
+      tryIt:
+        "Open a private workspace with six test receivers, set one to fail and watch it recover. No account needed. The free server sleeps when idle, so the first visit can take about a minute.",
       stack: ["NestJS", "Fastify", "TypeScript", "PostgreSQL", "Redis", "React", "TanStack Query", "OpenTelemetry"],
       image: {
         src: "/projects/hookline.webp",
@@ -753,12 +776,15 @@ export const site = {
       category: "AI creative strategist for online brands",
       client: "Personal project",
       summary:
-        "An AI agent reads an ad account, works out which ads are worn out, and argues for what to make next. A person approves the idea or sends it back.",
+        "For online brands deciding which ad to make next. An AI agent reads the ad account, tells worn-out ads from those failing for another reason, and argues for the next idea. A person approves it or sends it back.",
       highlights: [
-        "The agent chooses its own path through nine tools. A claim is refused if it cites something the agent never read.",
-        "Web quotes are looked up on the page itself, and a quote that is not there is refused.",
-        "The demo replays real agent runs. The ads and their results are made up, and the brands are not involved.",
+        "Shows the figures behind each verdict, and says so when there is too little data.",
+        "Researches customers and rivals on the web. A quote that is not on the page is refused.",
+        "Leads every claim back to its proof, and refuses one that cites something the agent never read.",
+        "Reads your reason when you send an idea back, before it writes the next one.",
       ],
+      tryIt:
+        "Read the finished ideas and replay the agent's real runs, without an account. The demo is read-only. Its ads and results are made up, and the brands are not involved.",
       stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Claude API"],
       image: {
         src: "/projects/throughline.webp",
@@ -777,12 +803,15 @@ export const site = {
       category: "Project scope and change orders for agencies",
       client: "Personal project",
       summary:
-        "Shows an agency when a project is heading past what the client agreed to, and turns the extra work into a change order the client can approve.",
+        "For agencies that end up doing more than the client agreed to pay for. Every task and hour belongs to a priced item, so you see early when one is heading over and can turn the extra work into a change order.",
       highlights: [
-        "The database itself keeps each company's data apart, with row-level security.",
-        "Clients get their own portal, which never shows hours, rates or margin.",
-        "Drag-and-drop board that works by mouse, touch and keyboard, and a documented REST API.",
+        "A forecast for each item compares the hours used with the work done, and explains its own sum.",
+        "The client approves a change order online, and scope, price and budget change together.",
+        "Clients get their own portal with prices and progress. It never shows hours, rates or margin.",
+        "A drag-and-drop board for mouse, touch and keyboard, and a documented REST API.",
       ],
+      tryIt:
+        "Pick a role and get a private workspace with a project in trouble, or sign up and start an empty one. Billing is a demo and never charges anyone.",
       stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Drizzle", "Better Auth", "Stripe"],
       image: {
         src: "/projects/scopeline.webp",
@@ -801,12 +830,15 @@ export const site = {
       category: "Floor plan editor in 2D and 3D",
       client: "Personal project",
       summary:
-        "Draw a home in 2D and walk through it in 3D. It opens on a furnished sample and needs no account.",
+        "For anyone planning a home or a new layout. Draw the rooms in 2D, see them in 3D at once, furnish them and walk through before you move a thing.",
       highlights: [
-        "Rooms appear with their area when walls close a loop, and doors and windows are real openings in 3D.",
-        "Warns when furniture overlaps or blocks a door.",
-        "Exports a dimensioned drawing sheet and the 3D model. Plans stay in the browser.",
+        "Rooms appear with their area when walls close a loop, and doors and windows let daylight in.",
+        "33 pieces of furniture, with a warning when they overlap or block a door.",
+        "Undo for every step, metric or imperial, and a link that carries the whole plan.",
+        "Exports a drawing sheet with dimensions and the 3D model.",
       ],
+      tryIt:
+        "It opens on a furnished home you can change right away. No account, and plans stay in your browser. Drawing walls needs a computer; a phone is for viewing, walking and small edits.",
       stack: ["React", "TypeScript", "React Three Fiber", "Zustand", "Tailwind CSS", "Vite"],
       image: {
         src: "/projects/planform.webp",
@@ -825,12 +857,15 @@ export const site = {
       category: "Live satellite globe",
       client: "Personal project",
       summary:
-        "A 3D globe of about 17,000 satellites in their real positions, and a list of the ones you can see from your place tonight.",
+        "For anyone who has wondered what that moving light in the sky is. A live globe of about 17,000 satellites in their real positions, and a list of the ones you can see from your place tonight.",
       highlights: [
-        "Orbits are computed in a Web Worker and the graphics card fills in the frames between, so the page stays smooth.",
-        "Uses CelesTrak's public orbital data. Positions and passes are tested against published values.",
-        "Your location never leaves the browser.",
+        "Tells you when to go outside, where to look and how high.",
+        "Point at a satellite for its name, altitude, speed and path, or search and filter by group and orbit.",
+        "Pause, speed up to 900 times or jump to a date, and share what you see as a link.",
+        "Orbits come from CelesTrak's public data and are computed on your device. Your location never leaves the browser.",
       ],
+      tryIt:
+        "Open it and enter your place. No account needed. It does not know about clouds, so check the weather first.",
       stack: ["Next.js", "React", "TypeScript", "Three.js", "Web Workers", "WebGL"],
       image: {
         src: "/projects/overhead.webp",
@@ -849,12 +884,15 @@ export const site = {
       category: "3D shelving configurator and shop",
       client: "Personal project",
       summary:
-        "Design made-to-measure shelving in 3D, see what it costs and why, and place an order. The workshop and its payments are invented.",
+        "For anyone whose wall never fits a standard shelf. Design shelving to your own measurements in 3D, see what it costs and why, and go through an order.",
       highlights: [
-        "Explains a shelf that would sag or a unit that would tip in plain words, usually with a one-click repair.",
-        "The server works out the price again before an order.",
-        "The whole design lives in the link, and exports as a cut list or a 3D model.",
+        "Drag uprights and shelves or type exact sizes, and undo any change.",
+        "Says in plain words when a shelf would sag or a unit would tip, usually with a one-click repair.",
+        "Splits the price into boards, fronts, finish, fittings and workshop time.",
+        "Keeps the whole design in a link, and exports a cut list and a 3D model.",
       ],
+      tryIt:
+        "Start from a finished design and change it, without an account. The workshop, its prices and its payments are invented: no money moves and nothing is delivered.",
       stack: ["Next.js", "React Three Fiber", "TypeScript", "Zustand", "PostgreSQL", "Drizzle", "Stripe"],
       image: {
         src: "/projects/shelfwright.webp",
