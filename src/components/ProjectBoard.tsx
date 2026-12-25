@@ -11,8 +11,8 @@ const groups: readonly {
 }[] = [
   {
     title: "Client work",
-    note: "Products I worked on for companies in Australia, New Zealand, Europe and the US.",
-    projects: [...site.featured, ...site.moreProjects],
+    note: "Products I worked on for companies in Australia, New Zealand, Europe, the US and Vietnam.",
+    projects: [...site.featured, ...site.moreProjects, ...site.otherClientWork],
   },
   {
     title: "Personal projects",
@@ -100,7 +100,16 @@ function Details({ project, headingId }: { project: Project; headingId?: string 
 }
 
 function Screenshot({ project, sizes, eager }: { project: Project; sizes: string; eager?: boolean }) {
-  if (!project.image) return null;
+  if (!project.image) {
+    return (
+      <div
+        aria-hidden="true"
+        className="flex aspect-[16/10] w-full items-center justify-center rounded-lg border border-current/25 p-6 text-center text-3xl font-semibold tracking-tight text-balance lg:text-5xl"
+      >
+        {project.shortTitle ?? project.title}
+      </div>
+    );
+  }
   return (
     <Image
       src={project.image.src}
@@ -113,6 +122,12 @@ function Screenshot({ project, sizes, eager }: { project: Project; sizes: string
       className="block h-auto w-full rounded-lg"
     />
   );
+}
+
+function thumbnailRing(isCurrent: boolean) {
+  return isCurrent
+    ? "ring-2 ring-ink ring-offset-2 ring-offset-bg"
+    : "ring-1 ring-line-strong group-hover:ring-2 group-hover:ring-ink-faint";
 }
 
 export function ProjectBoard() {
@@ -201,19 +216,23 @@ export function ProjectBoard() {
                       onFocus={() => isWide && preload(project.slug)}
                       className="group block w-full cursor-pointer rounded-md text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                     >
-                      {project.image && (
+                      {project.image ? (
                         <Image
                           src={project.image.src}
                           alt=""
                           width={1440}
                           height={900}
                           sizes="(min-width: 64rem) 120px, (min-width: 40rem) 20vw, 33vw"
-                          className={`block aspect-[16/10] h-auto w-full rounded-md object-cover ${
-                            isCurrent
-                              ? "ring-2 ring-ink ring-offset-2 ring-offset-bg"
-                              : "ring-1 ring-line-strong group-hover:ring-2 group-hover:ring-ink-faint"
-                          }`}
+                          className={`block aspect-[16/10] h-auto w-full rounded-md object-cover ${thumbnailRing(isCurrent)}`}
                         />
+                      ) : (
+                        <span
+                          aria-hidden="true"
+                          style={{ background: project.color.bg, color: project.color.ink }}
+                          className={`flex aspect-[16/10] w-full items-center justify-center rounded-md text-2xl font-semibold ${thumbnailRing(isCurrent)}`}
+                        >
+                          {project.title[0]}
+                        </span>
                       )}
                       <span
                         className={`mt-1.5 block text-[13px] leading-tight ${
