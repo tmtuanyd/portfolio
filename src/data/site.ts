@@ -219,9 +219,9 @@ export const site = {
       title: "Full-Stack and AI Engineer",
       period: "Dec 2026 – Present",
       place: "My own, not for clients",
-      projects: "Storypole, Soleira, Counterhand, Sunpitch, Clausebook, Tallyroom, Hookline and five more",
+      projects: "Storypole, Soleira, Counterhand, Sunpitch, Clausebook, Tallyroom, Hookline and six more",
       highlights: [
-        "Built and deployed twelve web apps, from a job book for builders and AI assistants to a webhook delivery service and 3D design tools.",
+        "Built and deployed thirteen web apps, from a job book for builders and AI assistants to a webhook delivery service and 3D design tools.",
         "Designed AI agents that propose while a person decides: they answer calls and chats, check invoices and draft orders, and code verifies prices, sums and quotes.",
         "Added Python and FastAPI to my stack for contract search and home matching, and connected apps through MCP servers and n8n.",
         "Built them with Claude Code. The public repositories have tests, CI and written design decisions.",
@@ -809,6 +809,33 @@ export const site = {
       links: [
         { label: "Live demo", href: "https://counterhand-desk.vercel.app" },
         { label: "Source code", href: "https://github.com/tmtuanyd/counterhand" },
+      ],
+    },
+    {
+      slug: "fieldhouse",
+      title: "Fieldhouse",
+      color: { bg: "#17325c", ink: "#ffffff" },
+      category: "3D walk-throughs of sports clubs before they are built",
+      client: "Personal project",
+      summary:
+        "For people who plan a sports club and want others to see it before it exists. Walk through six finished clubs in the browser, put your own name on the wall, or draw your land and see how many courts fit.",
+      highlights: [
+        "Six clubs designed for this site: padel, tennis, football, basketball, gym and multi-sport, each by day and in the evening.",
+        "The light is worked out in Blender beforehand, so the browser shows soft shadows without having to compute them.",
+        "Draw the shape of your land or type the length of each side. The courts find their place at once, as a plan and a 3D model.",
+        "Your club's name, its court colour and your drawing are kept in the link, and a club can be placed inside another website.",
+      ],
+      tryIt:
+        "No account needed. Choose a sport and walk inside, or open Draw your land. The clubs are my own designs, not real places, and the court count is a first estimate.",
+      stack: ["React", "TypeScript", "Three.js", "React Three Fiber", "Blender", "Python", "Zod", "Tailwind CSS", "Vite"],
+      image: {
+        src: "/projects/fieldhouse.webp",
+        alt: "Fieldhouse: the entrance of a padel club in 3D, with a timber roof, blue courts behind glass and buttons for six sports.",
+        domain: "fieldhouse-phi.vercel.app",
+      },
+      links: [
+        { label: "Live demo", href: "https://fieldhouse-phi.vercel.app" },
+        { label: "Draw your land", href: "https://fieldhouse-phi.vercel.app/land" },
       ],
     },
     {
