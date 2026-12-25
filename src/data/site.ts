@@ -247,7 +247,7 @@ export const site = {
       period: "Dec 2022 – Jun 2025",
       place: "Remote, Germany",
       projects:
-        "Klarland Meet, Datameer, Webshop 3.0, Realclixx, PadelInvite, Hansefit, deWiz, Elevant.AI, Lilémø, Loyyo, SpeedX, Ganiga, BMONC, CANVVS",
+        "Klarland Meet, Datameer, Webshop 3.0, Realclixx, PadelInvite, Hansefit, deWiz, Elevant.AI, SpeedX, Ganiga, BMONC, CANVVS",
       highlights: [
         "Delivered and modernized client products in video collaboration, e-commerce and data tools, for clients in Germany, the Netherlands, Sweden, and the US.",
         "Unified about 20 services behind one Express API and one Apollo GraphQL post format for Realclixx, with results served from Redis.",
@@ -285,7 +285,7 @@ export const site = {
       period: "Apr 2025 – Present",
       place: "Remote",
       projects:
-        "Lead Visibility Tool, AIntivirus, Phoenix, Hughes & Coleman, StumbleUpon, Expert Art Restorer, Skeleton, Matrix, WHACKD",
+        "Lead Visibility Tool, AIntivirus, Phoenix, Hughes & Coleman, Expert Art Restorer",
       highlights: [
         "Built a ranking tracker for a UK lead-generation agency alone and shipped it in under a month.",
         "Built the content hub, merch store, and a Solana bridge app for a US Web3 brand.",
@@ -424,12 +424,7 @@ export const site = {
         alt: "Realclixx homepage as archived in June 2025.",
         domain: "realclixx.com (archived)",
       },
-      links: [
-        {
-          label: "Realclixx (archived)",
-          href: "https://web.archive.org/web/20250604165413/https://realclixx.com/",
-        },
-      ],
+      links: [{ label: "Live site (password required)", href: "https://www.realclixx.com" }],
     },
     {
       slug: "hansefit",
@@ -539,12 +534,7 @@ export const site = {
         alt: "AIntivirus homepage as archived in January 2026.",
         domain: "aintivirus.ai (archived)",
       },
-      links: [
-        {
-          label: "Archived site (Jan 2026)",
-          href: "https://web.archive.org/web/20260125231843/https://aintivirus.ai/",
-        },
-      ],
+      links: [],
     },
     {
       slug: "phoenix",
@@ -591,23 +581,6 @@ export const site = {
   /** The rest of the client work. Only the project board shows these; the CV page keeps the two lists above. */
   otherClientWork: [
     {
-      slug: "padelinvite",
-      title: "PadelInvite",
-      color: { bg: "#1f6b4a", ink: "#ffffff" },
-      category: "Padel match organizer",
-      client: "ANSYS ICA · 2022–2023",
-      summary:
-        "App where padel players create matches, invite friends and groups, and share the match fee.",
-      highlights: [
-        "Built the Stripe subscriptions in NestJS: monthly and yearly plans, 3D Secure, cancellation, and renewals through signed webhooks.",
-        "Let match hosts collect fees from players with Stripe Connect and payment links by email.",
-        "Added password reset, fixed the refresh token handling, and built the subscription, profile, and payment history pages.",
-      ],
-      stack: ["Next.js", "TypeScript", "NestJS", "TypeORM", "MySQL", "Stripe", "MUI"],
-      links: [],
-      status: "No longer online",
-    },
-    {
       slug: "hughes-coleman",
       title: "Hughes & Coleman",
       shortTitle: "Hughes",
@@ -631,24 +604,6 @@ export const site = {
       status: "The firm's website still runs on WordPress; the screenshot shows the Astro version",
     },
     {
-      slug: "stumbleupon",
-      title: "StumbleUpon AI directory",
-      shortTitle: "StumbleUpon",
-      color: { bg: "#b5391c", ink: "#ffffff" },
-      category: "Directory of AI tools",
-      client: "Freelance · 2025–2026",
-      summary:
-        "Directory where visitors find, compare, and save AI tools, with news, guides, and a gallery of AI creations. It started as Brick AI and was then rebranded.",
-      highlights: [
-        "Built the Brick AI frontend alone, in two design versions: discovery, directory, tool profiles, news, guides, and AI creations.",
-        "Connected the StumbleUpon version to its API, with sign-up, email verification, and Google login.",
-        "Added user profiles with saved tools and recent likes.",
-      ],
-      stack: ["Next.js", "TypeScript", "TanStack Query", "React Hook Form", "Zod", "Radix UI", "Tailwind CSS"],
-      links: [],
-      status: "Not online at the moment",
-    },
-    {
       slug: "elevant",
       title: "Elevant.AI",
       color: { bg: "#3b1c6e", ink: "#ffffff" },
@@ -668,46 +623,6 @@ export const site = {
         domain: "elevant.ai",
       },
       links: [{ label: "Product site", href: "https://www.elevant.ai/en" }],
-    },
-    {
-      slug: "lilemo",
-      title: "Lilémø Audio Studio",
-      shortTitle: "Lilémø",
-      color: { bg: "#4649c8", ink: "#ffffff" },
-      category: "AI voice tool for a learning toy",
-      client: "France · ANSYS ICA · 2025",
-      summary:
-        "Internal tool that creates the audio files for Lilémø, a French game that teaches children to read.",
-      highlights: [
-        "Built the frontend, from the first screen to audio made from typed text, text files, or an existing audio file.",
-        "Added custom voices: users create a voice, name it, and choose it from a library.",
-        "Built the audio list, with a player, downloads, and deleting.",
-      ],
-      stack: ["React", "TypeScript", "Vite", "Mantine", "Redux Toolkit", "TanStack Table"],
-      links: [],
-      status: "Internal tool, not public",
-    },
-    {
-      slug: "loyyo",
-      title: "Loyyo for Pets Place",
-      shortTitle: "Loyyo",
-      color: { bg: "#c4261d", ink: "#ffffff" },
-      category: "Loyalty screens for shop staff",
-      client: "Netherlands · ANSYS ICA · 2024",
-      summary:
-        "Checkout screens for a Dutch pet shop chain, where staff look up a member and see their pets, visits, and health reminders.",
-      highlights: [
-        "Built the whole frontend alone: member search, member page, pet profiles, and the form to add a pet.",
-        "Made it work on tills, tablets, and phones.",
-      ],
-      stack: ["Next.js", "TypeScript", "Mantine", "CSS Modules"],
-      image: {
-        src: "/projects/loyyo.webp",
-        alt: "Pet profile in the Pets Place loyalty screens, with a health reminder for the dog Brutus.",
-        domain: "loyyo-jade.vercel.app",
-      },
-      links: [{ label: "Loyyo", href: "https://loyyo.com" }],
-      status: "Screenshot from the prototype, with sample data",
     },
     {
       slug: "speedx",
@@ -815,27 +730,6 @@ export const site = {
       status: "The demo shows sample figures",
     },
     {
-      slug: "lotec",
-      title: "LOTEC Vietnam",
-      shortTitle: "LOTEC",
-      color: { bg: "#16406f", ink: "#ffffff" },
-      category: "Website for a substation contractor",
-      client: "Vietnam · 2026",
-      summary:
-        "Vietnamese website for a company that builds monitoring and automation systems for electrical substations and sells the equipment.",
-      highlights: [
-        "Built the site alone: solutions, projects, news, and a product catalogue by category.",
-        "Added the download of the company profile and a contact form, with layouts for phones and tablets.",
-      ],
-      stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-      image: {
-        src: "/projects/lotec.webp",
-        alt: "LOTEC Vietnam homepage about SCADA and PLC automation for substations.",
-        domain: "lotec-opal.vercel.app",
-      },
-      links: [{ label: "Live site", href: "https://lotec-opal.vercel.app" }],
-    },
-    {
       slug: "expert-art-restorer",
       title: "Expert Art Restorer",
       shortTitle: "Art Restorer",
@@ -874,45 +768,6 @@ export const site = {
         domain: "canvvs.com",
       },
       links: [{ label: "Live site", href: "https://www.canvvs.com" }],
-    },
-    {
-      slug: "skeleton",
-      title: "Skeleton NFT",
-      shortTitle: "Skeleton",
-      color: { bg: "#17130f", ink: "#f3e9d8" },
-      category: "Landing page for an NFT collection",
-      client: "Freelance · 2025",
-      summary: "Animated landing page that tells the story behind an NFT collection.",
-      highlights: [
-        "Built the page alone, with an animated banner, the origin story, and an image slider.",
-        "Made separate layouts for phones, tablets, and desktop.",
-      ],
-      stack: ["Next.js", "TypeScript", "Framer Motion", "Swiper", "Tailwind CSS"],
-      links: [],
-      status: "No longer online",
-    },
-    {
-      slug: "matrix",
-      title: "Matrix",
-      color: { bg: "#0b2a17", ink: "#d8ffe4" },
-      category: "Website for a privacy project",
-      client: "Freelance · 2025",
-      summary: "Launch website for a Solana privacy project, with a roadmap, a how-it-works section, and questions and answers.",
-      highlights: ["Set up the Next.js project and built the first version of the home page and navigation."],
-      stack: ["Next.js", "TypeScript", "Tailwind CSS"],
-      links: [],
-      status: "No longer online",
-    },
-    {
-      slug: "whackd",
-      title: "WHACKD",
-      color: { bg: "#241413", ink: "#ffffff" },
-      category: "Landing page for a token",
-      client: "Freelance · 2025",
-      summary: "One-page website for a community token.",
-      highlights: ["Built the animated page and its layouts for phones and small screens."],
-      stack: ["Next.js", "TypeScript", "Framer Motion", "Tailwind CSS"],
-      links: [],
     },
   ] satisfies Project[],
   /** Built on the owner's own time, not for a client. The home page lists these apart, the most complex first. */
