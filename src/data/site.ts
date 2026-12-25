@@ -247,7 +247,7 @@ export const site = {
       period: "Dec 2022 – Jun 2025",
       place: "Remote, Germany",
       projects:
-        "Klarland Meet, Datameer, Webshop 3.0, Realclixx, PadelInvite, Hansefit, deWiz, Elevant.AI, SpeedX, Ganiga, BMONC, CANVVS",
+        "Klarland Meet, Datameer, Webshop 3.0, Realclixx, PadelInvite, Hansefit, deWiz, SpeedX, BMONC, CANVVS",
       highlights: [
         "Delivered and modernized client products in video collaboration, e-commerce and data tools, for clients in Germany, the Netherlands, Sweden, and the US.",
         "Unified about 20 services behind one Express API and one Apollo GraphQL post format for Realclixx, with results served from Redis.",
@@ -261,7 +261,7 @@ export const site = {
       title: "Frontend Developer",
       period: "Jun 2021 – Dec 2022",
       place: "Hanoi, Vietnam",
-      projects: "Pipelyne by Swyft Energy",
+      projects: "Pipelyne by Swyft Energy, Swyft Energy website",
       highlights: [
         "Designed the frontend architecture of Pipelyne, a product for three roles, as one of two developers.",
         "Built its no-code questionnaire builder and the customer flow, from answers to matching products and payment through Stripe.",
@@ -354,8 +354,8 @@ export const site = {
       ],
       stack: ["React", "TypeScript", "MUI", "TanStack Query", "Formik", "Stripe", "Monorepo"],
       image: {
-        src: "/projects/swyft.webp",
-        alt: "Swyft Energy homepage, which sends visitors into the Pipelyne questionnaire.",
+        src: "/projects/pipelyne-app.webp",
+        alt: "The estimate page where Swyft Energy visitors choose solar panels or a boiler, with the homepage behind it.",
         domain: "swyftenergy.ie",
       },
       links: [
@@ -581,6 +581,26 @@ export const site = {
   /** The rest of the client work. Only the project board shows these; the CV page keeps the two lists above. */
   otherClientWork: [
     {
+      slug: "swyft-energy",
+      title: "Swyft Energy",
+      color: { bg: "#2a0a52", ink: "#ffffff" },
+      category: "Website for a solar and boiler installer",
+      client: "Ireland · VMO Holdings · 2021–2022",
+      summary:
+        "Company website where homeowners in Ireland read about solar panels, boilers, and grants, and ask for an online estimate.",
+      highlights: [
+        "Built the website alongside Pipelyne, the product that turns its visitors into leads.",
+        "Led visitors from the service pages into the estimate, where they answer questions and get matching products.",
+      ],
+      stack: ["React", "TypeScript"],
+      image: {
+        src: "/projects/swyft.webp",
+        alt: "Swyft Energy homepage with a solar roof and a button to get an estimate.",
+        domain: "swyftenergy.ie",
+      },
+      links: [{ label: "Live site", href: "https://www.swyftenergy.ie" }],
+    },
+    {
       slug: "hughes-coleman",
       title: "Hughes & Coleman",
       shortTitle: "Hughes",
@@ -604,27 +624,6 @@ export const site = {
       status: "The firm's website still runs on WordPress; the screenshot shows the Astro version",
     },
     {
-      slug: "elevant",
-      title: "Elevant.AI",
-      color: { bg: "#3b1c6e", ink: "#ffffff" },
-      category: "AI workspace for business transformation",
-      client: "ANSYS ICA",
-      summary:
-        "Workspace where consultants and leaders plan and run transformation projects together with an AI assistant.",
-      highlights: [
-        "Built the new conversation interface, with a transcript that opens beside the work or in full view.",
-        "Made AI answers show formatted text and images correctly, and kept long transcripts scrolled to the latest message.",
-        "Updated the project settings and fixed labels in the translated versions.",
-      ],
-      stack: ["React", "Redux Toolkit", "MUI", "Tailwind CSS", "Vite"],
-      image: {
-        src: "/projects/elevant.webp",
-        alt: "Elevant.AI homepage: your transformation unit, augmented by AI.",
-        domain: "elevant.ai",
-      },
-      links: [{ label: "Product site", href: "https://www.elevant.ai/en" }],
-    },
-    {
       slug: "speedx",
       title: "SpeedX by MedUX",
       shortTitle: "SpeedX",
@@ -639,32 +638,12 @@ export const site = {
       ],
       stack: ["React", "TypeScript", "Chakra UI", "FusionCharts"],
       image: {
-        src: "/projects/speedx.webp",
-        alt: "SpeedX start screen in Spanish, with the button that starts the speed test.",
+        src: "/projects/speedx-app.webp",
+        alt: "SpeedX running a test, with progress and a live latency chart, and the start screen behind it.",
         domain: "medux.com",
       },
-      links: [{ label: "MedUX", href: "https://www.medux.com" }],
-    },
-    {
-      slug: "ganiga",
-      title: "Ganiga Smart Bin",
-      shortTitle: "Ganiga",
-      color: { bg: "#c5d92e", ink: "#14161a" },
-      category: "Touch screen for an AI waste bin",
-      client: "Italy · ANSYS ICA · 2025",
-      summary:
-        "Screen on a smart bin that recognizes waste. It guides people in Italian or English while the bin opens, scans, and sorts.",
-      highlights: [
-        "Connected the screen to the bin over WebSocket and REST, so each step follows what the machine is doing.",
-        "Built the idle, open hatch, and inserted screens, plus the error, maintenance, and password-protected admin pages.",
-      ],
-      stack: ["React 19", "TypeScript", "WebSocket", "i18next", "Sass"],
-      image: {
-        src: "/projects/ganiga.webp",
-        alt: "Smart bin screen that asks the user to open the hatch.",
-        domain: "schermate.vercel.app",
-      },
-      links: [{ label: "Ganiga", href: "https://ganiga.ai" }],
+      links: [{ label: "About MedUX", href: "https://www.medux.com" }],
+      status: "I worked on the speed test, not the company website",
     },
     {
       slug: "blicko",
@@ -681,11 +660,14 @@ export const site = {
       ],
       stack: ["React", "Redux", "MUI", "React Admin", "DevExtreme", "PayPal", "AWS S3"],
       image: {
-        src: "/projects/blicko.webp",
-        alt: "Blicko homepage: plumbers in Lyon, Villeurbanne and the surrounding area.",
-        domain: "blicko.fr",
+        src: "/projects/blicko-app.webp",
+        alt: "Sign-in and sign-up pages of the Blicko web app.",
+        domain: "app.blicko.fr",
       },
-      links: [{ label: "Live site", href: "https://www.blicko.fr" }],
+      links: [
+        { label: "App sign-in", href: "https://app.blicko.fr/login" },
+        { label: "About Blicko", href: "https://www.blicko.fr" },
+      ],
     },
     {
       slug: "bmonc",
@@ -701,33 +683,14 @@ export const site = {
       ],
       stack: ["React", "TypeScript", "AWS Amplify", "AppSync (GraphQL)", "MUI"],
       image: {
-        src: "/projects/bmonc.webp",
-        alt: "BMONC homepage, which presents the open bmonc measurement data platform.",
-        domain: "bmonc.eu",
+        src: "/projects/bmonc-app.webp",
+        alt: "Sign-in and sign-up pages of the BMONC app, in German.",
+        domain: "iot.bmonc.eu",
       },
-      links: [{ label: "Company site", href: "https://www.bmonc.eu" }],
-    },
-    {
-      slug: "eneries",
-      title: "EneRies Energy Display",
-      shortTitle: "EneRies",
-      color: { bg: "#1b2a36", ink: "#ffffff" },
-      category: "Solar energy display",
-      client: "Austria · 2024",
-      summary:
-        "Wall display that shows a building's solar output, weather, room temperature, and saved CO₂.",
-      highlights: [
-        "Built the display alone: two slides that change by themselves and fit both large screens and phones.",
-        "Built the support, privacy, and account deletion pages for the EneRies app.",
+      links: [
+        { label: "App sign-in", href: "https://iot.bmonc.eu" },
+        { label: "About BMONC", href: "https://www.bmonc.eu" },
       ],
-      stack: ["Next.js", "TypeScript", "Tailwind CSS", "Swiper"],
-      image: {
-        src: "/projects/eneries.webp",
-        alt: "EneRies display in German with solar output, weather and room temperature.",
-        domain: "dashboard-energy.vercel.app",
-      },
-      links: [{ label: "Display demo", href: "https://dashboard-energy.vercel.app" }],
-      status: "The demo shows sample figures",
     },
     {
       slug: "expert-art-restorer",
