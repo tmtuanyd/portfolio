@@ -29,6 +29,8 @@ export type Project = {
   stack: Stack;
   /** Screenshot of the live product, taken from its public site. */
   image?: { src: string; alt: string; domain: string };
+  /** A few silent seconds of the product in use, the same shape as the picture. */
+  video?: string;
   links: readonly ProjectLink[];
   /** Shown instead of links when the product has no public page left. */
   status?: string;
@@ -42,14 +44,14 @@ export const site = {
   tagline:
     "I build SaaS platforms, marketplaces, AI agents and 3D web apps, from the database to the interface, with TypeScript, React, Next.js, Node.js, NestJS, Python and PostgreSQL.",
   summary:
-    "Senior full-stack engineer with 7 years of building SaaS platforms, marketplaces, and AI-powered products for international clients. Owns features from the database to the interface, and uses Claude Code and Cursor daily, reviewing and testing every change.",
+    "Senior full-stack engineer with 7+ years of building SaaS platforms, marketplaces, and AI-powered products for international clients. Owns features from the database to the interface, and uses Claude Code and Cursor daily, reviewing and testing every change.",
   email: "tmtuanyd@gmail.com",
   cvPdf: "/TuanTranCV.pdf",
   photo: "/tuan-tran-portrait.jpg",
   phone: "+84 346 731 336",
   phoneHref: "tel:+84346731336",
   location: "Hanoi, Vietnam",
-  availability: "Open to opportunities",
+  yearsOfWork: "7+ years of experience",
   latestRole: "Senior Full-Stack Engineer at Support Dept. (Australia)",
   education:
     "Hanoi University of Science and Technology — Engineer's Degree in Automatic Control (Very Good), 2013–2018",
@@ -57,12 +59,6 @@ export const site = {
     github: "https://github.com/tmtuanyd",
     linkedin: "https://www.linkedin.com/in/tuan-tran-71ba90191",
   },
-  metrics: [
-    { value: "7", label: "years shipping products" },
-    { value: "20+", label: "products for clients in AU, NZ, Europe, US" },
-    { value: "230+", label: "API routes designed under one auth contract" },
-    { value: "−1.4 MB", label: "first-load JS cut across 14 routes" },
-  ],
   builtFor: [
     "ReelWork",
     "InsureVault",
@@ -328,6 +324,7 @@ export const site = {
         services: ["Stripe", "Sentry", "PostHog"],
         testing: ["Playwright", "Vitest"],
       },
+      video: "/videos/reelwork.mp4",
       image: {
         src: "/projects/reelwork.webp",
         alt: "ReelWork homepage: Where real people meet real work.",
@@ -354,6 +351,7 @@ export const site = {
         ai: ["OpenAI"],
         services: ["Stripe", "AWS S3", "AWS MediaConvert", "Cloudflare"],
       },
+      video: "/videos/insurevault.mp4",
       image: {
         src: "/projects/insurevault.webp",
         alt: "InsureVault homepage: Document your valuables and assets with ease.",
@@ -409,6 +407,7 @@ export const site = {
         backend: ["GraphQL"],
         testing: ["Playwright"],
       },
+      video: "/videos/datameer.mp4",
       image: {
         src: "/projects/datameer.webp",
         alt: "Datameer homepage: AI-powered data transformations built natively for Snowflake.",
@@ -662,6 +661,7 @@ export const site = {
       stack: {
         frontend: ["React", "TypeScript"],
       },
+      video: "/videos/swyft-energy.mp4",
       image: {
         src: "/projects/swyft.webp",
         alt: "Swyft Energy homepage with a solar roof and a button to get an estimate.",
@@ -791,6 +791,7 @@ export const site = {
       stack: {
         analytics: ["GA4", "Google Tag Manager", "Google Ads", "Consent Mode v2", "Looker Studio"],
       },
+      video: "/videos/expert-art-restorer.mp4",
       image: {
         src: "/projects/expert-art-restorer.webp",
         alt: "Expert Art Restorer homepage: North London painting conservator and restorer.",
@@ -812,6 +813,7 @@ export const site = {
         frontend: ["Next.js", "TypeScript", "Tailwind CSS"],
         backend: ["GraphQL"],
       },
+      video: "/videos/canvvs.mp4",
       image: {
         src: "/projects/canvvs.webp",
         alt: "CANVVS homepage: Discover the world's best creators.",
@@ -848,6 +850,7 @@ export const site = {
         services: ["Cloudflare R2"],
         testing: ["Playwright", "Vitest"],
       },
+      video: "/videos/storypole.mp4",
       image: {
         src: "/projects/storypole-home.webp",
         alt: "Storypole's first page of the day: tasks for the week, who needs a call, and how much of each contract is paid. The company and its jobs are examples.",
@@ -879,6 +882,7 @@ export const site = {
         services: ["n8n"],
         testing: ["Playwright", "Vitest"],
       },
+      video: "/videos/soleira.mp4",
       image: {
         src: "/projects/soleira.webp",
         alt: "Soleira: a finished call with the assistant's steps, next to what the caller wants.",
@@ -909,6 +913,7 @@ export const site = {
         services: ["WhatsApp Cloud API", "n8n"],
         testing: ["Playwright", "Vitest"],
       },
+      video: "/videos/counterhand.mp4",
       image: {
         src: "/projects/counterhand.webp",
         alt: "Counterhand inbox: an open WhatsApp chat with the assistant's steps, next to the customer's phone.",
@@ -922,19 +927,21 @@ export const site = {
     {
       slug: "halfshaft",
       title: "Halfshaft",
-      color: { bg: "#ff5b1f", ink: "#14161a" },
+      color: { bg: "#c4160c", ink: "#ffffff" },
       category: "Product search that asks what it needs to know",
       client: "Personal project",
       summary:
-        "For shops where the wrong part gets sent back. Type what you need in your own words. It asks only the questions that change the answer, shows the products that fit and compares what each seller asks.",
+        "For shops where the wrong part gets sent back. Type what you need in your own words. It asks only the questions that change the answer, then shows the products that fit and which seller is cheapest.",
       highlights: [
         "Real products and prices from 57 sellers in the US, for car parts, printer ink and light bulbs. Each price has its link and the day it was seen.",
-        "The basket works out the cheapest way to buy everything and sends you to each seller. It takes no payment itself.",
+        "Tap a wheel or the hood of one of six cars to see the cheapest part for that place. Matching products also appear while you type.",
+        "Build a whole service for one car: tick the jobs and get every part, the total and a link to send to somebody.",
+        "The basket finds the cheapest way to split the order between sellers, with shipping counted. It takes no payment itself.",
         "In 960 messy searches written by Claude, the first try was right 916 times, unclear 43 times and wrong once. That test ran on a made-up shop with 22.8 million rows.",
         "New product data is tested by simulated shoppers before anyone sees it. If a check fails, the old data stays live.",
       ],
       tryIt:
-        "No account needed. Type \"rear brake pads 2018 camry\" and answer one question. It covers six car models so far, and the prices are from December 2026.",
+        "No account needed. Tap a price on the car, or type \"rear brake pads 2018 camry\" and answer one question. It covers six car models so far, and the prices are from December 2026.",
       stack: {
         frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
         backend: ["Python", "FastAPI", "NumPy"],
@@ -942,9 +949,10 @@ export const site = {
         ai: ["Claude Code"],
         testing: ["Playwright", "pytest"],
       },
+      video: "/videos/halfshaft.mp4",
       image: {
-        src: "/projects/halfshaft.webp",
-        alt: "Halfshaft: two sets of brake pads that fit a 2018 Honda Civic, with the lowest price and its seller, next to the reasons.",
+        src: "/projects/halfshaft-studio.webp",
+        alt: "Halfshaft: a red Honda Civic in a dark studio with the prices of its parts pinned on it, next to a set of brake pads and five more cars.",
         domain: "halfshaft.vercel.app",
       },
       links: [{ label: "Live demo", href: "https://halfshaft.vercel.app" }],
@@ -969,6 +977,7 @@ export const site = {
         frontend: ["React", "TypeScript", "Tailwind CSS", "Vite", "Zod"],
         threeD: ["Three.js", "React Three Fiber", "Blender (Python)"],
       },
+      video: "/videos/fieldhouse.mp4",
       image: {
         src: "/projects/fieldhouse.webp",
         alt: "Fieldhouse: the entrance of a padel club in 3D, with a timber roof, blue courts behind glass and buttons for six sports.",
@@ -1001,6 +1010,7 @@ export const site = {
         backend: ["Hono"],
         data: ["PostgreSQL", "Drizzle"],
       },
+      video: "/videos/sunpitch.mp4",
       image: {
         src: "/projects/sunpitch-quote.webp",
         alt: "Sunpitch: the quote a customer opens from a link, with their house and its panels in 3D, the yearly savings and a button to accept.",
@@ -1034,6 +1044,7 @@ export const site = {
         ai: ["Claude API", "MCP"],
         testing: ["Playwright", "Vitest"],
       },
+      video: "/videos/clausebook.mp4",
       image: {
         src: "/projects/clausebook.webp",
         alt: "Clausebook answering a question about insurance, with the quoted lines highlighted in the contract.",
@@ -1066,6 +1077,7 @@ export const site = {
         ai: ["Claude API", "MCP"],
         testing: ["Playwright", "Vitest"],
       },
+      video: "/videos/tallyroom.mp4",
       image: {
         src: "/projects/tallyroom.webp",
         alt: "Tallyroom review of an invoice whose bank account differs from the supplier record.",
@@ -1098,6 +1110,7 @@ export const site = {
         data: ["PostgreSQL", "Redis"],
         testing: ["Playwright", "Vitest"],
       },
+      video: "/videos/hookline.mp4",
       image: {
         src: "/projects/hookline.webp",
         alt: "Hookline delivery timeline for six receivers, two of them failing and being retried.",
@@ -1130,6 +1143,7 @@ export const site = {
         ai: ["Claude API"],
         testing: ["Vitest"],
       },
+      video: "/videos/throughline.mp4",
       image: {
         src: "/projects/throughline.webp",
         alt: "Throughline home page: Know why the next ad should work.",
@@ -1163,6 +1177,7 @@ export const site = {
         services: ["Stripe"],
         testing: ["Playwright", "Vitest"],
       },
+      video: "/videos/scopeline.mp4",
       image: {
         src: "/projects/scopeline.webp",
         alt: "Scopeline project overview: heading for 325 hours, 45 past the 280 agreed.",
@@ -1194,6 +1209,7 @@ export const site = {
         threeD: ["React Three Fiber"],
         testing: ["Playwright", "Vitest"],
       },
+      video: "/videos/planform.mp4",
       image: {
         src: "/projects/planform.webp",
         alt: "Planform with a furnished flat as a 2D plan on the left and in 3D on the right.",
@@ -1225,6 +1241,7 @@ export const site = {
         threeD: ["Three.js", "WebGL"],
         testing: ["Playwright", "Vitest"],
       },
+      video: "/videos/overhead.mp4",
       image: {
         src: "/projects/overhead.webp",
         alt: "Overhead showing the globe above Sydney with tonight's satellite passes.",
@@ -1258,6 +1275,7 @@ export const site = {
         services: ["Stripe"],
         testing: ["Playwright", "Vitest"],
       },
+      video: "/videos/shelfwright.mp4",
       image: {
         src: "/projects/shelfwright.webp",
         alt: "Shelfwright showing an oak bookcase in 3D with its size controls and price.",

@@ -69,6 +69,11 @@ body {
   color: var(--ink);
 }
 
+/* Sections get the focus after a click in the menu; the whole section needs no ring. */
+[id][tabindex="-1"]:focus {
+  outline: none;
+}
+
 .paper {
   background: var(--bg);
   color: var(--ink);
@@ -335,58 +340,82 @@ html.lenis {
   padding-top: 2.25rem;
 }
 
-.project-card-picture img {
+.project-card-picture .project-shot {
   width: 100%;
-  height: auto;
   aspect-ratio: 16 / 9;
   margin-bottom: -4%;
   border-radius: 0.9rem 0.9rem 0 0;
   box-shadow: 0 1.5rem 3.5rem rgb(0 0 0 / 0.28);
-  object-fit: cover;
-  object-position: top;
   transform-origin: bottom;
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* On phones, most of a long list is small cards, two in a row. */
+/* A picture of the product, and at times a clip over it. */
+.project-shot {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.project-shot img,
+.project-clip {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.project-clip {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.project-clip[data-shown="true"] {
+  opacity: 1;
+}
+
+/* On phones the cards are small and stand two in a row. */
 @media (max-width: 47.99rem) {
-  [data-size="small"] .project-card {
+  .project-card {
     border-radius: 1.25rem;
   }
 
-  [data-size="small"] .project-card-text {
+  .project-card-text {
     padding: 1rem 0.9rem 0;
     font-size: 0.875rem;
   }
 
-  [data-size="small"] .project-card-name {
-    font-size: 1.25rem;
+  .project-card-name {
+    font-size: 1.3rem;
     line-height: 1.05;
     letter-spacing: -0.035em;
   }
 
-  [data-size="small"] .project-card-client {
+  .project-card-client {
     display: none;
   }
 
-  [data-size="small"] .project-card-picture {
+  .project-card-picture {
     margin-inline: 0.9rem;
     padding-top: 1rem;
   }
 
-  [data-size="small"] .project-card-picture img {
+  .project-card-picture .project-shot {
     border-radius: 0.5rem 0.5rem 0 0;
     box-shadow: 0 0.6rem 1.4rem rgb(0 0 0 / 0.25);
   }
 }
 
-.project-card:hover img {
+.project-card:hover .project-shot {
   transform: translateY(-4%) scale(1.045);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .contact-dock,
-  .project-card img {
+  .project-card .project-shot {
     transition: none;
   }
 }
@@ -446,9 +475,7 @@ html.lenis {
   animation: picture-up 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
 
-.project-picture img {
-  width: 100%;
-  height: auto;
+.project-picture .project-shot {
   border-radius: 1rem;
   box-shadow: 0 2rem 4.5rem rgb(0 0 0 / 0.32);
 }

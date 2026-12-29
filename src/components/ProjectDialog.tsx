@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, type CSSProperties, type KeyboardEvent } from "react";
+import { ProjectClip, wantsClips } from "@/components/ProjectClip";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { liftBoard } from "@/components/board/BoardLayer";
 import { stackAreas, type Project, type StackArea } from "@/data/site";
 import { closeProject, openProject, takeOrigin, useOpenProject } from "@/lib/project-choice";
@@ -63,6 +64,32 @@ function Waves({ className }: { className: string }) {
   );
 }
 
+/** The picture, and over it the product in use, with a button to stop it. */
+function Picture({ image, video }: { image: NonNullable<Project["image"]>; video: string | undefined }) {
+  const [isPaused, setIsPaused] = useState(false);
+  // Only an open project is drawn, and that never happens on the server.
+  const [plays] = useState(wantsClips);
+
+  return (
+    <div data-rail="start" className="project-picture lg:col-span-7">
+      <div className="project-shot">
+        <Image src={image.src} alt={image.alt} width={1440} height={900} priority sizes="(min-width: 64rem) 58vw, 92vw" />
+        {video && plays && <ProjectClip src={video} isPaused={isPaused} />}
+      </div>
+      {video && plays && (
+        <button
+          type="button"
+          onClick={() => setIsPaused((was) => !was)}
+          aria-label={isPaused ? "Play the video" : "Pause the video"}
+          className="bar absolute right-3 bottom-3 grid size-11 cursor-pointer place-items-center rounded-full"
+        >
+          <Icon path={isPaused ? "M8 5l11 7-11 7z" : "M9 5v14M15 5v14"} />
+        </button>
+      )}
+    </div>
+  );
+}
+
 /** Everything worth knowing at a glance: what it is, for whom, how it looks and where to open it. */
 function Overview({ project }: { project: Project }) {
   return (
@@ -101,16 +128,7 @@ function Overview({ project }: { project: Project }) {
           {project.status && <p className="mt-8 text-lg">{project.status}.</p>}
         </div>
         {project.image && (
-          <div data-rail="start" className="project-picture lg:col-span-7">
-            <Image
-              src={project.image.src}
-              alt={project.image.alt}
-              width={1440}
-              height={900}
-              priority
-              sizes="(min-width: 64rem) 58vw, 92vw"
-            />
-          </div>
+          <Picture image={project.image} video={project.video} />
         )}
       </div>
       <Waves className="project-waves-paper" />

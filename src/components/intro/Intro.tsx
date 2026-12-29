@@ -32,9 +32,10 @@ export function Intro() {
         <div className="intro-about">
           <div className="flex items-center gap-4">
             <Image src={site.photo} alt="" width={160} height={160} priority className="intro-photo" />
-            <p className="text-base leading-snug font-medium">
+            <p className="text-base leading-snug">
+              <span className="block text-xl font-semibold tracking-[-0.02em]">{site.yearsOfWork}</span>
               {site.location}
-              <span className="block font-normal">Open to roles and freelance projects</span>
+              <span className="block">Open to roles and freelance projects</span>
             </p>
           </div>
           <p className="mt-4">

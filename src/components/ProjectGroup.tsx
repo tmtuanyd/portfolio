@@ -3,17 +3,18 @@
 import Image from "next/image";
 import { useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
+import { ProjectClip, wantsClips } from "@/components/ProjectClip";
 import { rideAcross } from "@/components/board/ride";
 import type { Project } from "@/data/site";
 import { glideTo } from "@/components/SmoothScroll";
 import { openProject } from "@/lib/project-choice";
 import { nameOf } from "@/lib/projects";
 
-/** Two large cards, then three in a row; the rest comes on request. */
+/** Two large cards, then three in a row; the rest comes on request. Below that width all are alike, two in a row. */
 const LARGE = 2;
-const SHOWN_AT_FIRST = 5;
-/** On phones these take the full width; the ones after them are small and stand two in a row. */
-const WIDE_ON_PHONES = 4;
+const SHOWN_AT_FIRST = 6;
+/** Two large ones and one row of three; the sixth is there to fill the last row of two. */
+const SHOWN_AT_FIRST_WIDE = 5;
 
 type ProjectGroupProps = {
   id: string;
@@ -24,11 +25,19 @@ type ProjectGroupProps = {
 };
 
 function Card({ project, isLarge, showsClient }: { project: Project; isLarge: boolean; showsClient: boolean }) {
+  const [isPlaying, setIsPlaying] = useState(false);
+
   return (
     <button
       type="button"
       aria-haspopup="dialog"
-      onClick={(event) => openProject(project.slug, event.currentTarget.getBoundingClientRect())}
+      onClick={(event) => {
+        setIsPlaying(false);
+        openProject(project.slug, event.currentTarget.getBoundingClientRect());
+      }}
+      // A finger that passes by asks for nothing; on phones the clip plays in the open project.
+      onPointerEnter={(event) => setIsPlaying(event.pointerType === "mouse" && wantsClips())}
+      onPointerLeave={() => setIsPlaying(false)}
       className="project-card project-color"
       style={{ "--card-bg": project.color.bg, "--card-ink": project.color.ink } as CSSProperties}
     >
@@ -45,13 +54,16 @@ function Card({ project, isLarge, showsClient }: { project: Project; isLarge: bo
       </span>
       <span className="project-card-picture">
         {project.image && (
-          <Image
-            src={project.image.src}
-            alt=""
-            width={960}
-            height={600}
-            sizes={isLarge ? "(min-width: 64rem) 46vw, 90vw" : "(min-width: 64rem) 30vw, 90vw"}
-          />
+          <span className="project-shot">
+            <Image
+              src={project.image.src}
+              alt=""
+              width={960}
+              height={600}
+              sizes={isLarge ? "(min-width: 64rem) 46vw, 46vw" : "(min-width: 64rem) 30vw, 46vw"}
+            />
+            {project.video && isPlaying && <ProjectClip src={project.video} isPaused={false} />}
+          </span>
         )}
       </span>
     </button>
@@ -101,8 +113,7 @@ export function ProjectGroup({ id, title, note, showsClient, projects }: Project
         {(isOpen ? projects : projects.slice(0, SHOWN_AT_FIRST)).map((project, index) => (
           <li
             key={project.slug}
-            data-size={index < WIDE_ON_PHONES ? "wide" : "small"}
-            className={`md:col-span-3 ${index < LARGE ? "" : "lg:col-span-2"} ${isOpen ? "" : "max-md:data-[size=small]:hidden"} max-md:data-[size=wide]:col-span-2`}
+            className={`md:col-span-3 ${index < LARGE ? "" : "lg:col-span-2"} ${isOpen || index < SHOWN_AT_FIRST_WIDE ? "" : "lg:hidden"}`}
           >
             <Card project={project} isLarge={index < LARGE} showsClient={showsClient} />
           </li>

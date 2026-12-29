@@ -1,11 +1,10 @@
 /**
- * The opening, once per visit: a wave comes in from the right until it fills
+ * The opening, whenever the page is loaded at its top: a wave comes in from the right until it fills
  * the window, the skateboard jumps across it, and the water runs back and
  * leaves the name. Times are in seconds.
  */
 
-const STORAGE_KEY = "opened";
-/** Visitors on a slow connection get the name at once instead of a late show, in ms after the page began to load. */
+/** Visitors on a slow connection get the name at once instead of a late show, in ms after the page appeared. */
 const LATEST_START = 1800;
 const LENGTH = 2.6;
 /** How much faster the rest goes once the visitor scrolls, taps or types. */
@@ -20,9 +19,12 @@ const PAPER_SHEET = 6;
 /** Runs before the first paint, so that the name does not show and then vanish. */
 export const OPENING_SCRIPT = `(() => {
   try {
-    if (sessionStorage.getItem("${STORAGE_KEY}") || location.hash || location.search.includes("project=")) return;
+    if (location.hash || location.search.includes("project=")) return;
+    if (performance.getEntriesByType("navigation")[0]?.type === "back_forward") return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.hidden) return;
-    document.currentScript.parentElement.dataset.opening = "wait";
+    const intro = document.currentScript.parentElement;
+    intro.dataset.opening = "wait";
+    intro.dataset.waitsSince = performance.now();
   } catch {}
 })()`;
 
@@ -69,11 +71,11 @@ export function startOpening() {
   section = document.querySelector<HTMLElement>('[data-opening="wait"]');
   if (!section) return;
   const now = performance.now();
-  if (now > LATEST_START || document.hidden || window.scrollY > 0) {
+  const waited = now - Number(section.dataset.waitsSince);
+  if (waited > LATEST_START || document.hidden || window.scrollY > 0) {
     section.dataset.opening = "skip";
     return;
   }
-  sessionStorage.setItem(STORAGE_KEY, "yes");
   section.dataset.opening = "run";
   clock = { passed: 0, since: now, rate: 1 };
   for (const name of HURRY_EVENTS) window.addEventListener(name, hurry, { passive: true });

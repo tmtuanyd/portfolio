@@ -41,7 +41,7 @@ function waveRail(canvas: HTMLElement, scrolled: number, isFirst: boolean): Rail
 function cardRails(list: HTMLElement, scrolled: number): Rail[] {
   const rows: HTMLElement[][] = [];
   for (const item of list.children as HTMLCollectionOf<HTMLElement>) {
-    // Phones hide one of the first cards; it has no place on the page.
+    // Wide windows hide one of the first cards; it has no place on the page.
     if (item.offsetParent === null) continue;
     const row = rows.at(-1);
     if (row && Math.abs(row[0].offsetTop - item.offsetTop) < 4) row.push(item);
