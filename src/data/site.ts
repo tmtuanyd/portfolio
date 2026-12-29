@@ -219,9 +219,9 @@ export const site = {
       title: "Full-Stack and AI Engineer",
       period: "Dec 2026 – Present",
       place: "My own, not for clients",
-      projects: "Storypole, Soleira, Counterhand, Sunpitch, Clausebook, Tallyroom, Hookline and six more",
+      projects: "Storypole, Soleira, Counterhand, Sunpitch, Clausebook, Tallyroom, Hookline and seven more",
       highlights: [
-        "Built and deployed thirteen web apps, from a job book for builders and AI assistants to a webhook delivery service and 3D design tools.",
+        "Built and deployed fourteen web apps, from a job book for builders and AI assistants to a webhook delivery service and 3D design tools.",
         "Designed AI agents that propose while a person decides: they answer calls and chats, check invoices and draft orders, and code verifies prices, sums and quotes.",
         "Added Python and FastAPI to my stack for contract search and home matching, and connected apps through MCP servers and n8n.",
         "Built them with Claude Code. The public repositories have tests, CI and written design decisions.",
@@ -811,6 +811,30 @@ export const site = {
         { label: "Live demo", href: "https://counterhand-desk.vercel.app" },
         { label: "Source code", href: "https://github.com/tmtuanyd/counterhand" },
       ],
+    },
+    {
+      slug: "halfshaft",
+      title: "Halfshaft",
+      color: { bg: "#ff5b1f", ink: "#14161a" },
+      category: "Product search that asks what it needs to know",
+      client: "Personal project",
+      summary:
+        "For shops where the wrong part gets sent back. Type what you need in your own words. It asks only the questions that change the answer, shows the products that fit and compares what each seller asks.",
+      highlights: [
+        "Real products and prices from 57 sellers in the US, for car parts, printer ink and light bulbs. Each price has its link and the day it was seen.",
+        "The basket works out the cheapest way to buy everything and sends you to each seller. It takes no payment itself.",
+        "In 960 messy searches written by Claude, the first try was right 916 times, unclear 43 times and wrong once. That test ran on a made-up shop with 22.8 million rows.",
+        "New product data is tested by simulated shoppers before anyone sees it. If a check fails, the old data stays live.",
+      ],
+      tryIt:
+        "No account needed. Type \"rear brake pads 2018 camry\" and answer one question. It covers six car models so far, and the prices are from December 2026.",
+      stack: ["Next.js", "React", "TypeScript", "Python", "FastAPI", "PostgreSQL", "NumPy", "Claude Code", "Tailwind CSS", "Playwright"],
+      image: {
+        src: "/projects/halfshaft.webp",
+        alt: "Halfshaft: two sets of brake pads that fit a 2018 Honda Civic, with the lowest price and its seller, next to the reasons.",
+        domain: "halfshaft.vercel.app",
+      },
+      links: [{ label: "Live demo", href: "https://halfshaft.vercel.app" }],
     },
     {
       slug: "fieldhouse",
