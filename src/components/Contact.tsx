@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { WaveSheets } from "@/components/intro/WaveSheets";
 import { site } from "@/data/site";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -44,25 +45,45 @@ export function Contact() {
   };
 
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-title"
-      className="grid gap-8 lg:grid-cols-12 lg:gap-14"
-    >
-      <div className="lg:col-span-5">
-        <h2 id="contact-title" className="text-2xl font-semibold tracking-tight text-ink">
-          Have a product worth building? Let&apos;s talk.
+    <section id="contact" aria-labelledby="contact-title" className="bg-bg text-ink">
+      <WaveSheets tone="closing" className="block h-[62svh] w-full" />
+      <div className="mx-auto max-w-[120rem] px-5 pt-10 md:px-10 md:pt-16">
+        <h2 id="contact-title" className="giant floats">
+          Let’s <i>talk</i>
         </h2>
-        <p className="mt-4 max-w-prose leading-relaxed text-ink-soft">
-          I&apos;m open to senior full-stack and frontend roles and to freelance projects, with
-          teams and founders anywhere. Email me at{" "}
-          <a href={`mailto:${site.email}`} className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:text-accent">
-            {site.email}
-          </a>{" "}
-          or send a message here.
-        </p>
       </div>
-      <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+      <div className="mx-auto grid max-w-[120rem] gap-12 px-5 pt-10 pb-24 md:px-10 md:pt-20 lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-6">
+          <p className="max-w-lg text-xl leading-snug text-pretty text-ink-soft md:text-2xl">
+            I&apos;m open to senior full-stack and frontend roles and to freelance projects, with
+            teams and founders anywhere.
+          </p>
+          <p className="mt-6 text-xl md:text-2xl">
+            <a
+              href={`mailto:${site.email}`}
+              className="underline decoration-accent decoration-2 underline-offset-8"
+            >
+              {site.email}
+            </a>
+          </p>
+          <p className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-lg">
+            {[
+              { label: "LinkedIn", href: site.social.linkedin },
+              { label: "GitHub", href: site.social.github },
+            ].map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-line-strong underline-offset-4 hover:decoration-current"
+              >
+                {link.label}
+              </a>
+            ))}
+          </p>
+        </div>
+      <form data-rail="end" onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2 lg:col-span-6">
         <label className="block">
           <span className="text-sm font-medium text-ink">
             Name
@@ -71,7 +92,7 @@ export function Contact() {
             name="name"
             required
             disabled={status === "loading"}
-            className="mt-2 w-full rounded-lg border border-line-strong bg-bg-elevated px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-accent disabled:opacity-60"
+            className="mt-2 w-full rounded-xl border border-line-strong bg-bg-elevated px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-accent disabled:opacity-60"
             placeholder="Your name"
           />
         </label>
@@ -84,7 +105,7 @@ export function Contact() {
             type="email"
             required
             disabled={status === "loading"}
-            className="mt-2 w-full rounded-lg border border-line-strong bg-bg-elevated px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-accent disabled:opacity-60"
+            className="mt-2 w-full rounded-xl border border-line-strong bg-bg-elevated px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-accent disabled:opacity-60"
             placeholder="you@company.com"
           />
         </label>
@@ -97,20 +118,20 @@ export function Contact() {
             required
             rows={5}
             disabled={status === "loading"}
-            className="mt-2 w-full resize-y rounded-lg border border-line-strong bg-bg-elevated px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-accent disabled:opacity-60"
+            className="mt-2 w-full resize-y rounded-xl border border-line-strong bg-bg-elevated px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-accent disabled:opacity-60"
             placeholder="Tell me about the product, timeline, or role."
           />
         </label>
         <button
           type="submit"
           disabled={status === "loading"}
-          className="inline-flex items-center justify-self-start rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-bg transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex items-center justify-self-start cursor-pointer rounded-full bg-accent px-7 py-3.5 font-medium text-[#0e0e0d] transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-70"
         >
           {status === "loading" ? "Sending…" : "Send message"}
         </button>
 
         {status === "success" && (
-          <p role="status" className="text-sm text-accent sm:col-span-2">
+          <p role="status" className="text-sm text-ink sm:col-span-2">
             Message sent. I&apos;ll get back to you soon.
           </p>
         )}
@@ -120,6 +141,13 @@ export function Contact() {
           </p>
         )}
       </form>
+      </div>
+      <footer className="mx-auto flex max-w-[120rem] flex-wrap justify-between gap-x-8 gap-y-2 px-5 pb-8 text-sm text-ink-soft md:px-10">
+        <p>
+          {site.name}, {site.location}
+        </p>
+        <p>Designed and built by me with Next.js, Three.js and Tailwind CSS.</p>
+      </footer>
     </section>
   );
 }

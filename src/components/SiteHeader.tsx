@@ -1,4 +1,3 @@
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { site } from "@/data/site";
 
 const sections = [
@@ -23,47 +22,43 @@ const socials = [
 
 export function SiteHeader() {
   return (
-    <header className="z-40 border-b border-line bg-bg md:sticky md:top-0">
-      <div className="mx-auto flex max-w-[88rem] flex-wrap items-center gap-x-6 gap-y-1 px-5 py-3 md:px-10">
-        <nav aria-label="Page sections" className="order-last w-full md:order-first md:w-auto">
-          <ul className="-mx-2 flex justify-between md:justify-start md:gap-3">
-            {sections.map((section) => (
-              <li key={section.id}>
-                <a
-                  href={`#${section.id}`}
-                  className="block px-2 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
-                >
-                  {section.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="flex w-full items-center gap-2 md:ml-auto md:w-auto">
-          {socials.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={social.label}
-              title={social.label}
-              className="grid h-9 w-9 place-items-center text-ink-soft transition-colors hover:text-ink"
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden>
-                <path d={social.path} />
-              </svg>
-            </a>
+    <header className="pointer-events-none fixed inset-x-0 top-3 z-40 flex justify-center px-3 md:top-4 md:px-6 lg:justify-start xl:justify-center">
+      <nav aria-label="Page sections" className="bar pointer-events-auto rounded-full p-1">
+        <ul className="flex">
+          {sections.map((section) => (
+            <li key={section.id}>
+              <a
+                href={`#${section.id}`}
+                className="flex h-10 items-center rounded-full px-3.5 text-[15px] font-medium transition-colors hover:bg-white/16 sm:px-4.5"
+              >
+                {section.label}
+              </a>
+            </li>
           ))}
-          <ThemeToggle />
+        </ul>
+      </nav>
+      <div className="bar pointer-events-auto absolute right-6 hidden rounded-full p-1 md:flex">
+        {socials.map((social) => (
           <a
-            href={site.cvPdf}
-            download
-            className="ml-auto inline-flex h-9 items-center rounded-lg bg-ink px-4 text-sm font-medium text-bg transition-opacity hover:opacity-85 md:ml-2"
+            key={social.label}
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={social.label}
+            title={social.label}
+            className="grid size-10 place-items-center rounded-full transition-colors hover:bg-white/16"
           >
-            Download CV
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden>
+              <path d={social.path} />
+            </svg>
           </a>
-        </div>
+        ))}
+        <a href={site.cvPdf} download className="hidden h-10 items-center rounded-full px-3 text-[15px] font-medium transition-colors hover:bg-white/16 lg:flex">
+          Download CV
+        </a>
+        <a href="#contact" className="ml-2 hidden h-10 items-center rounded-full bg-[#f6f5f1] px-4 text-[15px] font-medium text-[#121210] transition-opacity hover:opacity-85 lg:flex">
+          Get in touch
+        </a>
       </div>
     </header>
   );

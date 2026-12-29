@@ -1,5 +1,20 @@
 export type ProjectLink = { label: string; href: string };
 
+/** The parts of a project, in the order the page lists them. */
+export const stackAreas = {
+  frontend: "Frontend",
+  threeD: "3D",
+  backend: "Backend",
+  data: "Data",
+  ai: "AI",
+  services: "Services",
+  analytics: "Analytics",
+  testing: "Testing",
+} as const;
+
+export type StackArea = keyof typeof stackAreas;
+export type Stack = Partial<Record<StackArea, readonly [string, ...string[]]>>;
+
 export type Project = {
   slug: string;
   title: string;
@@ -11,7 +26,7 @@ export type Project = {
   highlights: readonly string[];
   /** How to start using it, and what a visitor should know first. */
   tryIt?: string;
-  stack: readonly string[];
+  stack: Stack;
   /** Screenshot of the live product, taken from its public site. */
   image?: { src: string; alt: string; domain: string };
   links: readonly ProjectLink[];
@@ -25,9 +40,9 @@ export const site = {
   name: "Tuan Tran",
   role: "Senior Full-Stack Engineer",
   tagline:
-    "I build SaaS platforms, marketplaces, and AI-powered products with React, Next.js, and TypeScript, backed by Node.js, NestJS, Python, PostgreSQL, Redis, and AWS.",
+    "I build SaaS platforms, marketplaces, AI agents and 3D web apps, from the database to the interface, with TypeScript, React, Next.js, Node.js, NestJS, Python and PostgreSQL.",
   summary:
-    "Senior full-stack engineer with 7 years of building SaaS platforms, marketplaces, enterprise apps, and AI-powered products for international clients. Strongest in React, Next.js, and TypeScript, and comfortable owning the backend: Node.js, NestJS, and Express, REST and GraphQL APIs, PostgreSQL, MongoDB, and Redis, with multi-tenant architecture, authentication, and AWS and Stripe integrations. Has shipped production AI features for clients with the OpenAI API, builds AI agents and document search in own projects with the Claude API, Python, and MCP, and uses Claude Code and Cursor daily, reviewing and testing every change.",
+    "Senior full-stack engineer with 7 years of building SaaS platforms, marketplaces, and AI-powered products for international clients. Owns features from the database to the interface, and uses Claude Code and Cursor daily, reviewing and testing every change.",
   email: "tmtuanyd@gmail.com",
   cvPdf: "/TuanTranCV.pdf",
   photo: "/tuan-tran-portrait.jpg",
@@ -306,7 +321,13 @@ export const site = {
         "Added an incident mode so AI video moderation keeps working during an OpenAI outage instead of sending every new reel to manual review.",
         "Brought the core flows up to WCAG AA and held test coverage at 80.8% in a 600-route Next.js codebase.",
       ],
-      stack: ["Next.js 16", "React 19", "Supabase", "PostgreSQL", "OpenAI", "Stripe", "Playwright"],
+      stack: {
+        frontend: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS"],
+        data: ["PostgreSQL", "Supabase"],
+        ai: ["OpenAI"],
+        services: ["Stripe", "Sentry", "PostHog"],
+        testing: ["Playwright", "Vitest"],
+      },
       image: {
         src: "/projects/reelwork.webp",
         alt: "ReelWork homepage: Where real people meet real work.",
@@ -327,7 +348,12 @@ export const site = {
         "Replaced manual item entry with GPT-4o: it reads scanned valuation forms and returns the items as structured JSON.",
         "Migrated 2,928 policies and 230,000+ files from the client's old system. After 14 rehearsals, only 27 files failed, all with known causes.",
       ],
-      stack: ["Next.js", "Supabase", "PostgreSQL", "AWS MediaConvert", "Cloudflare", "Stripe", "OpenAI"],
+      stack: {
+        frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+        data: ["PostgreSQL", "Supabase"],
+        ai: ["OpenAI"],
+        services: ["Stripe", "AWS S3", "AWS MediaConvert", "Cloudflare"],
+      },
       image: {
         src: "/projects/insurevault.webp",
         alt: "InsureVault homepage: Document your valuables and assets with ease.",
@@ -352,7 +378,10 @@ export const site = {
         "Built the Questionnaire Builder, where admins set up branching logic and product recommendations without code.",
         "Built the customer recommendation flow with Stripe payment, and the Swyft Energy website.",
       ],
-      stack: ["React", "TypeScript", "MUI", "TanStack Query", "Formik", "Stripe", "Monorepo"],
+      stack: {
+        frontend: ["React", "TypeScript", "MUI", "TanStack Query", "Formik", "Monorepo"],
+        services: ["Stripe"],
+      },
       image: {
         src: "/projects/pipelyne-app.webp",
         alt: "The estimate page where Swyft Energy visitors choose solar panels or a boiler, with the homepage behind it.",
@@ -375,7 +404,11 @@ export const site = {
         "Built data-management screens for workflow automation and reporting, including a drag-and-drop workflow editor.",
         "Wrote React modules and GraphQL integrations that several product areas reused, covered by Playwright and Cucumber tests.",
       ],
-      stack: ["React", "TypeScript", "GraphQL", "Redux", "MUI", "dnd kit", "Playwright"],
+      stack: {
+        frontend: ["React", "TypeScript", "Redux", "MUI", "dnd kit"],
+        backend: ["GraphQL"],
+        testing: ["Playwright"],
+      },
       image: {
         src: "/projects/datameer.webp",
         alt: "Datameer homepage: AI-powered data transformations built natively for Snowflake.",
@@ -398,7 +431,11 @@ export const site = {
         "Built the admin tools, including a landing page builder, multi-language surveys, a Q&A module, and event analytics.",
         "Extended the Three.js showroom with a configurable stage, resizable overlays, and per-object 3D settings.",
       ],
-      stack: ["React", "Redux", "Socket.IO", "Jitsi", "Three.js"],
+      stack: {
+        frontend: ["React", "Redux", "Socket.IO"],
+        threeD: ["Three.js"],
+        services: ["Jitsi"],
+      },
       image: {
         src: "/projects/klarland.webp",
         alt: "klar.land home screen with the virtual showroom and video communication tiles.",
@@ -418,7 +455,11 @@ export const site = {
         "Built followers and following end to end, from paginated MongoDB endpoints to the profile UI.",
         "Added search filters and TMDB movie data to the GraphQL API, and fixed how the app handled expired tokens and flaky networks.",
       ],
-      stack: ["Next.js", "TypeScript", "Express", "Apollo GraphQL", "MongoDB", "Redis"],
+      stack: {
+        frontend: ["Next.js", "TypeScript"],
+        backend: ["Express", "Apollo GraphQL"],
+        data: ["MongoDB", "Redis"],
+      },
       image: {
         src: "/projects/realclixx.webp",
         alt: "Realclixx homepage as archived in June 2025.",
@@ -440,7 +481,11 @@ export const site = {
         "Built the partner FAQ on both sides: Pimcore (PHP) APIs and the FAQ and support pages in the portal.",
         "Added a library of marketing materials served from S3 through AWS Amplify.",
       ],
-      stack: ["React", "TypeScript", "MUI v5", "DataGrid Pro", "AWS Amplify", "Pimcore (PHP)"],
+      stack: {
+        frontend: ["React", "TypeScript", "Redux Toolkit", "MUI v5", "DataGrid Pro"],
+        backend: ["Pimcore (PHP)"],
+        services: ["AWS Amplify"],
+      },
       image: {
         src: "/projects/hansefit.webp",
         alt: "Hansefit partner portal login page.",
@@ -462,7 +507,11 @@ export const site = {
         "Built the AI shopping assistant chat and search by image.",
         "Shipped guest checkout, promo codes, postcode address lookup, order history, and product comparison.",
       ],
-      stack: ["Preact", "Razzle (SSR)", "GraphQL", "Auth0", "Stripe"],
+      stack: {
+        frontend: ["Preact", "Redux", "Razzle (SSR)"],
+        backend: ["GraphQL"],
+        services: ["Auth0", "Stripe"],
+      },
       image: {
         src: "/projects/webshop.webp",
         alt: "Webshop.nl homepage, one of the brands served by Webshop 3.0.",
@@ -485,7 +534,10 @@ export const site = {
         "Built the swing charts in Highcharts (transition, tempo, max hand speed), with multi-club comparison and unit switching.",
         "Created the session explorer on Google Maps and an Excel export, and moved the codebase from JavaScript to TypeScript.",
       ],
-      stack: ["React", "TypeScript", "MUI", "Highcharts", "Google Maps", "Firebase"],
+      stack: {
+        frontend: ["React", "TypeScript", "MUI", "Highcharts"],
+        services: ["Google Maps", "Firebase"],
+      },
       image: {
         src: "/projects/dewiz.webp",
         alt: "deWiz data website login page.",
@@ -507,7 +559,13 @@ export const site = {
         "Checked the top 100 Google results per phrase through DataForSEO, reusing last week's results so repeat checks cost nothing.",
         "When Google started wrapping result links in October 2026, kept rankings accurate by matching each result on the site address Google displays.",
       ],
-      stack: ["React", "Fastify", "Supabase", "DataForSEO", "Vitest"],
+      stack: {
+        frontend: ["React", "TypeScript", "Tailwind CSS", "TanStack Query"],
+        backend: ["Fastify"],
+        data: ["PostgreSQL", "Supabase"],
+        services: ["DataForSEO"],
+        testing: ["Vitest"],
+      },
       image: {
         src: "/projects/lead-visibility.webp",
         alt: "Lead Visibility Tool sign-in page.",
@@ -528,7 +586,10 @@ export const site = {
         "Built the merch store from product pages to checkout and order history, plus eSIM, gift card, and trade-in pages.",
         "Started a Solana bridge app with wallet connection and transaction confirmation, and added an OpenAI Assistants chat.",
       ],
-      stack: ["Next.js", "TypeScript", "Solana Web3.js", "Contentful", "Mux"],
+      stack: {
+        frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+        services: ["Solana Web3.js", "Contentful", "Mux"],
+      },
       image: {
         src: "/projects/aintivirus.webp",
         alt: "AIntivirus homepage as archived in January 2026.",
@@ -548,7 +609,10 @@ export const site = {
         "Led the frontend through three homepage generations, product pages, and campaigns.",
         "Built the assessment quiz and the result page that recommends a personal health protocol.",
       ],
-      stack: ["Next.js 15", "React 19", "Contentful", "Framer Motion"],
+      stack: {
+        frontend: ["Next.js 15", "React 19", "Framer Motion"],
+        services: ["Contentful"],
+      },
       image: {
         src: "/projects/phoenix.webp",
         alt: "Phoenix homepage with the Black Friday campaign banner, from a local build of the October 2025 code.",
@@ -569,7 +633,10 @@ export const site = {
         "Built the management screens and data-entry forms for employees, contracts, projects, and leave.",
         "Developed the live fleet map, where vehicle positions stream from the server, with French/English support.",
       ],
-      stack: ["React", "Redux", "MUI", "Leaflet", "Server-sent events"],
+      stack: {
+        frontend: ["React", "Redux", "MUI", "Leaflet"],
+        backend: ["Server-sent events"],
+      },
       image: {
         src: "/projects/ilico.webp",
         alt: "Ilico sign-in screen for the Silico workspace.",
@@ -592,7 +659,9 @@ export const site = {
         "Built the website alongside Pipelyne, the product that turns its visitors into leads.",
         "Led visitors from the service pages into the estimate, where they answer questions and get matching products.",
       ],
-      stack: ["React", "TypeScript"],
+      stack: {
+        frontend: ["React", "TypeScript"],
+      },
       image: {
         src: "/projects/swyft.webp",
         alt: "Swyft Energy homepage with a solar roof and a button to get an estimate.",
@@ -614,7 +683,11 @@ export const site = {
         "Rebuilt the forms, navigation, client reviews, and the page templates that were still missing.",
         "Worked through several rounds of Lighthouse improvements on the home page and the templates.",
       ],
-      stack: ["Astro", "WordPress REST API", "MySQL", "Lightning CSS"],
+      stack: {
+        frontend: ["Astro", "Lightning CSS"],
+        backend: ["WordPress REST API"],
+        data: ["MySQL"],
+      },
       image: {
         src: "/projects/hughes-coleman.webp",
         alt: "Homepage of the Astro version of the Hughes & Coleman website.",
@@ -636,7 +709,9 @@ export const site = {
         "Set up the React project and built the first version of the test screen, with progress and a stop button.",
         "Built the charts that draw the speed in real time while the test runs.",
       ],
-      stack: ["React", "TypeScript", "Chakra UI", "FusionCharts"],
+      stack: {
+        frontend: ["React", "TypeScript", "Chakra UI", "FusionCharts"],
+      },
       image: {
         src: "/projects/speedx-app.webp",
         alt: "SpeedX running a test, with progress and a live latency chart, and the start screen behind it.",
@@ -658,7 +733,10 @@ export const site = {
         "Developed the booking calendar, which offers only free call slots and handles time zones.",
         "Created the dashboard where staff filter requests, change status, add notes, and assign repairers.",
       ],
-      stack: ["React", "Redux", "MUI", "React Admin", "DevExtreme", "PayPal", "AWS S3"],
+      stack: {
+        frontend: ["React", "Redux", "MUI", "React Admin", "DevExtreme"],
+        services: ["PayPal", "AWS S3"],
+      },
       image: {
         src: "/projects/blicko-app.webp",
         alt: "Sign-in and sign-up pages of the Blicko web app.",
@@ -681,7 +759,11 @@ export const site = {
         "Built the first version of a new device management app: layout, filters, and a device table fed by GraphQL.",
         "Added a tile to the existing app that opens the customer's Amazon QuickSight dashboard.",
       ],
-      stack: ["React", "TypeScript", "AWS Amplify", "AppSync (GraphQL)", "MUI"],
+      stack: {
+        frontend: ["React", "TypeScript", "MUI"],
+        backend: ["AppSync (GraphQL)"],
+        services: ["AWS Amplify"],
+      },
       image: {
         src: "/projects/bmonc-app.webp",
         alt: "Sign-in and sign-up pages of the BMONC app, in German.",
@@ -706,7 +788,9 @@ export const site = {
         "Added a cookie banner with Consent Mode v2, so nothing is tracked before the visitor agrees.",
         "Built a report of enquiries by keyword and landing page.",
       ],
-      stack: ["GA4", "Google Tag Manager", "Google Ads", "Consent Mode v2", "Looker Studio"],
+      stack: {
+        analytics: ["GA4", "Google Tag Manager", "Google Ads", "Consent Mode v2", "Looker Studio"],
+      },
       image: {
         src: "/projects/expert-art-restorer.webp",
         alt: "Expert Art Restorer homepage: North London painting conservator and restorer.",
@@ -724,7 +808,10 @@ export const site = {
       highlights: [
         "A short contribution: a show password option on the forms and a layout fix on the account verification page.",
       ],
-      stack: ["Next.js", "TypeScript", "GraphQL", "Tailwind CSS"],
+      stack: {
+        frontend: ["Next.js", "TypeScript", "Tailwind CSS"],
+        backend: ["GraphQL"],
+      },
       image: {
         src: "/projects/canvvs.webp",
         alt: "CANVVS homepage: Discover the world's best creators.",
@@ -753,7 +840,14 @@ export const site = {
       ],
       tryIt:
         "Drag a wall on the front page and watch the estimate change. No account needed. To run your own jobs, ask for access and I approve it. The free server sleeps when idle, so the first visit can take about a minute.",
-      stack: ["Next.js", "React", "TypeScript", "NestJS", "Fastify", "PostgreSQL", "Drizzle", "Claude API", "Cloudflare Workers AI", "MUI", "Cloudflare R2", "Playwright"],
+      stack: {
+        frontend: ["Next.js", "React", "TypeScript", "MUI"],
+        backend: ["NestJS", "Fastify"],
+        data: ["PostgreSQL", "Drizzle"],
+        ai: ["Claude API", "Cloudflare Workers AI"],
+        services: ["Cloudflare R2"],
+        testing: ["Playwright", "Vitest"],
+      },
       image: {
         src: "/projects/storypole-home.webp",
         alt: "Storypole's first page of the day: tasks for the week, who needs a call, and how much of each contract is paid. The company and its jobs are examples.",
@@ -777,7 +871,14 @@ export const site = {
       ],
       tryIt:
         "Answer four recorded calls at a made-up agency, or set up your own in any town for a week. No account needed. New calls need your own Claude API key.",
-      stack: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Python", "FastAPI", "n8n", "Claude API", "MCP"],
+      stack: {
+        frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+        backend: ["Python", "FastAPI"],
+        data: ["PostgreSQL", "Supabase", "Drizzle"],
+        ai: ["Claude API", "MCP"],
+        services: ["n8n"],
+        testing: ["Playwright", "Vitest"],
+      },
       image: {
         src: "/projects/soleira.webp",
         alt: "Soleira: a finished call with the assistant's steps, next to what the caller wants.",
@@ -801,7 +902,13 @@ export const site = {
       ],
       tryIt:
         "You get your own copy of a made-up e-bike shop, without an account. Send a customer's messages and watch the inbox. The answers are recorded model runs, and no real Meta account has been connected yet.",
-      stack: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "n8n", "WhatsApp Cloud API", "Claude API"],
+      stack: {
+        frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+        data: ["PostgreSQL", "Supabase", "Drizzle"],
+        ai: ["Claude API"],
+        services: ["WhatsApp Cloud API", "n8n"],
+        testing: ["Playwright", "Vitest"],
+      },
       image: {
         src: "/projects/counterhand.webp",
         alt: "Counterhand inbox: an open WhatsApp chat with the assistant's steps, next to the customer's phone.",
@@ -828,7 +935,13 @@ export const site = {
       ],
       tryIt:
         "No account needed. Type \"rear brake pads 2018 camry\" and answer one question. It covers six car models so far, and the prices are from December 2026.",
-      stack: ["Next.js", "React", "TypeScript", "Python", "FastAPI", "PostgreSQL", "NumPy", "Claude Code", "Tailwind CSS", "Playwright"],
+      stack: {
+        frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+        backend: ["Python", "FastAPI", "NumPy"],
+        data: ["PostgreSQL"],
+        ai: ["Claude Code"],
+        testing: ["Playwright", "pytest"],
+      },
       image: {
         src: "/projects/halfshaft.webp",
         alt: "Halfshaft: two sets of brake pads that fit a 2018 Honda Civic, with the lowest price and its seller, next to the reasons.",
@@ -852,7 +965,10 @@ export const site = {
       ],
       tryIt:
         "No account needed. Choose a sport and walk inside, or open Draw your land. The clubs are my own designs, not real places, and the court count is a first estimate.",
-      stack: ["React", "TypeScript", "Three.js", "React Three Fiber", "Blender", "Python", "Zod", "Tailwind CSS", "Vite"],
+      stack: {
+        frontend: ["React", "TypeScript", "Tailwind CSS", "Vite", "Zod"],
+        threeD: ["Three.js", "React Three Fiber", "Blender (Python)"],
+      },
       image: {
         src: "/projects/fieldhouse.webp",
         alt: "Fieldhouse: the entrance of a padel club in 3D, with a timber roof, blue courts behind glass and buttons for six sports.",
@@ -879,7 +995,12 @@ export const site = {
       ],
       tryIt:
         "Open the sample quote and accept it, or plan your own roof, without an account. To use it in your company, write to me and I will open one for you.",
-      stack: ["React", "TypeScript", "Three.js", "MapLibre", "Hono", "PostgreSQL", "Drizzle", "TanStack Query", "Tailwind CSS", "Vite"],
+      stack: {
+        frontend: ["React", "TypeScript", "Tailwind CSS", "TanStack Query", "MapLibre", "Vite"],
+        threeD: ["Three.js", "React Three Fiber"],
+        backend: ["Hono"],
+        data: ["PostgreSQL", "Drizzle"],
+      },
       image: {
         src: "/projects/sunpitch-quote.webp",
         alt: "Sunpitch: the quote a customer opens from a link, with their house and its panels in 3D, the yearly savings and a button to accept.",
@@ -906,7 +1027,13 @@ export const site = {
       ],
       tryIt:
         "No account needed. The contracts are real public filings and the prepared answers are recordings. New questions find the passages; written answers need the app run with a Claude API key.",
-      stack: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL", "pgvector", "Claude API", "MCP"],
+      stack: {
+        frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+        backend: ["Python", "FastAPI"],
+        data: ["PostgreSQL", "pgvector"],
+        ai: ["Claude API", "MCP"],
+        testing: ["Playwright", "Vitest"],
+      },
       image: {
         src: "/projects/clausebook.webp",
         alt: "Clausebook answering a question about insurance, with the quoted lines highlighted in the contract.",
@@ -933,7 +1060,12 @@ export const site = {
       ],
       tryIt:
         "Open an inbox of thirteen sample invoices, without an account, and press R to watch the agent work. The companies are made up, the runs are recordings, and you cannot upload your own invoices yet.",
-      stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Claude API", "MCP"],
+      stack: {
+        frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+        data: ["PostgreSQL", "Prisma"],
+        ai: ["Claude API", "MCP"],
+        testing: ["Playwright", "Vitest"],
+      },
       image: {
         src: "/projects/tallyroom.webp",
         alt: "Tallyroom review of an invoice whose bank account differs from the supplier record.",
@@ -960,7 +1092,12 @@ export const site = {
       ],
       tryIt:
         "Open a private workspace with six test receivers, set one to fail and watch it recover. No account needed. The free server sleeps when idle, so the first visit can take about a minute.",
-      stack: ["NestJS", "Fastify", "TypeScript", "PostgreSQL", "Redis", "React", "TanStack Query", "OpenTelemetry"],
+      stack: {
+        frontend: ["React", "TypeScript", "TanStack Query"],
+        backend: ["NestJS", "Fastify", "OpenTelemetry"],
+        data: ["PostgreSQL", "Redis"],
+        testing: ["Playwright", "Vitest"],
+      },
       image: {
         src: "/projects/hookline.webp",
         alt: "Hookline delivery timeline for six receivers, two of them failing and being retried.",
@@ -987,7 +1124,12 @@ export const site = {
       ],
       tryIt:
         "Read the finished ideas and replay the agent's real runs, without an account. The demo is read-only. Its ads and results are made up, and the brands are not involved.",
-      stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Claude API"],
+      stack: {
+        frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+        data: ["PostgreSQL", "Prisma"],
+        ai: ["Claude API"],
+        testing: ["Vitest"],
+      },
       image: {
         src: "/projects/throughline.webp",
         alt: "Throughline home page: Know why the next ad should work.",
@@ -1014,7 +1156,13 @@ export const site = {
       ],
       tryIt:
         "Pick a role and get a private workspace with a project in trouble, or sign up and start an empty one. Billing is a demo and never charges anyone.",
-      stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Drizzle", "Better Auth", "Stripe"],
+      stack: {
+        frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+        backend: ["Better Auth"],
+        data: ["PostgreSQL", "Drizzle"],
+        services: ["Stripe"],
+        testing: ["Playwright", "Vitest"],
+      },
       image: {
         src: "/projects/scopeline.webp",
         alt: "Scopeline project overview: heading for 325 hours, 45 past the 280 agreed.",
@@ -1041,7 +1189,11 @@ export const site = {
       ],
       tryIt:
         "It opens on a furnished home you can change right away. No account, and plans stay in your browser. Drawing walls needs a computer; a phone is for viewing, walking and small edits.",
-      stack: ["React", "TypeScript", "React Three Fiber", "Zustand", "Tailwind CSS", "Vite"],
+      stack: {
+        frontend: ["React", "TypeScript", "Tailwind CSS", "Zustand", "Vite"],
+        threeD: ["React Three Fiber"],
+        testing: ["Playwright", "Vitest"],
+      },
       image: {
         src: "/projects/planform.webp",
         alt: "Planform with a furnished flat as a 2D plan on the left and in 3D on the right.",
@@ -1068,7 +1220,11 @@ export const site = {
       ],
       tryIt:
         "Open it and enter your place. No account needed. It does not know about clouds, so check the weather first.",
-      stack: ["Next.js", "React", "TypeScript", "Three.js", "Web Workers", "WebGL"],
+      stack: {
+        frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Web Workers"],
+        threeD: ["Three.js", "WebGL"],
+        testing: ["Playwright", "Vitest"],
+      },
       image: {
         src: "/projects/overhead.webp",
         alt: "Overhead showing the globe above Sydney with tonight's satellite passes.",
@@ -1095,7 +1251,13 @@ export const site = {
       ],
       tryIt:
         "Start from a finished design and change it, without an account. The workshop, its prices and its payments are invented: no money moves and nothing is delivered.",
-      stack: ["Next.js", "React Three Fiber", "TypeScript", "Zustand", "PostgreSQL", "Drizzle", "Stripe"],
+      stack: {
+        frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zustand"],
+        threeD: ["React Three Fiber"],
+        data: ["PostgreSQL", "Drizzle"],
+        services: ["Stripe"],
+        testing: ["Playwright", "Vitest"],
+      },
       image: {
         src: "/projects/shelfwright.webp",
         alt: "Shelfwright showing an oak bookcase in 3D with its size controls and price.",
