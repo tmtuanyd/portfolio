@@ -855,9 +855,9 @@ export const site = {
       image: {
         src: "/projects/storypole-home.webp",
         alt: "Storypole's first page of the day: tasks for the week, who needs a call, and how much of each contract is paid. The company and its jobs are examples.",
-        domain: "storypole-qpu3.onrender.com",
+        domain: "storypole.swellmade.dev",
       },
-      links: [{ label: "Live app", href: "https://storypole-qpu3.onrender.com" }],
+      links: [{ label: "Live app", href: "https://storypole.swellmade.dev" }],
     },
     {
       slug: "soleira",
