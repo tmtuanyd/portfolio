@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Experience, Skills } from "@/components/Background";
 import { BoardLayer } from "@/components/board/BoardLayer";
 import { Contact } from "@/components/Contact";
@@ -7,6 +8,8 @@ import { ProjectDialog } from "@/components/ProjectDialog";
 import { Projects } from "@/components/Projects";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SmoothScroll } from "@/components/SmoothScroll";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (

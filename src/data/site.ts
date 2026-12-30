@@ -40,6 +40,7 @@ export type Project = {
 
 export const site = {
   name: "Tuan Tran",
+  url: "https://swellmade.dev",
   role: "Senior Full-Stack Engineer",
   tagline:
     "I build SaaS platforms, marketplaces, AI agents and 3D web apps, from the database to the interface, with TypeScript, React, Next.js, Node.js, NestJS, Python and PostgreSQL.",
@@ -886,9 +887,9 @@ export const site = {
       image: {
         src: "/projects/soleira.webp",
         alt: "Soleira: a finished call with the assistant's steps, next to what the caller wants.",
-        domain: "soleira-blue.vercel.app",
+        domain: "soleira.swellmade.dev",
       },
-      links: [{ label: "Live demo", href: "https://soleira-blue.vercel.app" }],
+      links: [{ label: "Live demo", href: "https://soleira.swellmade.dev" }],
     },
     {
       slug: "counterhand",
@@ -917,10 +918,10 @@ export const site = {
       image: {
         src: "/projects/counterhand.webp",
         alt: "Counterhand inbox: an open WhatsApp chat with the assistant's steps, next to the customer's phone.",
-        domain: "counterhand-desk.vercel.app",
+        domain: "counterhand.swellmade.dev",
       },
       links: [
-        { label: "Live demo", href: "https://counterhand-desk.vercel.app" },
+        { label: "Live demo", href: "https://counterhand.swellmade.dev" },
         { label: "Source code", href: "https://github.com/tmtuanyd/counterhand" },
       ],
     },
@@ -953,9 +954,9 @@ export const site = {
       image: {
         src: "/projects/halfshaft-studio.webp",
         alt: "Halfshaft: a red Honda Civic in a dark studio with the prices of its parts pinned on it, next to a set of brake pads and five more cars.",
-        domain: "halfshaft.vercel.app",
+        domain: "halfshaft.swellmade.dev",
       },
-      links: [{ label: "Live demo", href: "https://halfshaft.vercel.app" }],
+      links: [{ label: "Live demo", href: "https://halfshaft.swellmade.dev" }],
     },
     {
       slug: "fieldhouse",
@@ -981,11 +982,11 @@ export const site = {
       image: {
         src: "/projects/fieldhouse.webp",
         alt: "Fieldhouse: the entrance of a padel club in 3D, with a timber roof, blue courts behind glass and buttons for six sports.",
-        domain: "fieldhouse-phi.vercel.app",
+        domain: "fieldhouse.swellmade.dev",
       },
       links: [
-        { label: "Live demo", href: "https://fieldhouse-phi.vercel.app" },
-        { label: "Draw your land", href: "https://fieldhouse-phi.vercel.app/land" },
+        { label: "Live demo", href: "https://fieldhouse.swellmade.dev" },
+        { label: "Draw your land", href: "https://fieldhouse.swellmade.dev/land" },
       ],
     },
     {
@@ -1014,11 +1015,11 @@ export const site = {
       image: {
         src: "/projects/sunpitch-quote.webp",
         alt: "Sunpitch: the quote a customer opens from a link, with their house and its panels in 3D, the yearly savings and a button to accept.",
-        domain: "sunpitch.vercel.app",
+        domain: "sunpitch.swellmade.dev",
       },
       links: [
-        { label: "Sample quote", href: "https://sunpitch.vercel.app/sample-quote" },
-        { label: "Live demo", href: "https://sunpitch.vercel.app" },
+        { label: "Sample quote", href: "https://sunpitch.swellmade.dev/sample-quote" },
+        { label: "Live demo", href: "https://sunpitch.swellmade.dev" },
       ],
     },
     {
@@ -1048,10 +1049,10 @@ export const site = {
       image: {
         src: "/projects/clausebook.webp",
         alt: "Clausebook answering a question about insurance, with the quoted lines highlighted in the contract.",
-        domain: "clausebook-beta.vercel.app",
+        domain: "clausebook.swellmade.dev",
       },
       links: [
-        { label: "Live demo", href: "https://clausebook-beta.vercel.app" },
+        { label: "Live demo", href: "https://clausebook.swellmade.dev" },
         { label: "Source code", href: "https://github.com/tmtuanyd/clausebook" },
       ],
     },
@@ -1081,10 +1082,10 @@ export const site = {
       image: {
         src: "/projects/tallyroom.webp",
         alt: "Tallyroom review of an invoice whose bank account differs from the supplier record.",
-        domain: "tallyroom-ashy.vercel.app",
+        domain: "tallyroom.swellmade.dev",
       },
       links: [
-        { label: "Live demo", href: "https://tallyroom-ashy.vercel.app" },
+        { label: "Live demo", href: "https://tallyroom.swellmade.dev" },
         { label: "Source code", href: "https://github.com/tmtuanyd/tallyroom" },
       ],
     },
@@ -1147,10 +1148,10 @@ export const site = {
       image: {
         src: "/projects/throughline.webp",
         alt: "Throughline home page: Know why the next ad should work.",
-        domain: "throughline-gray-one.vercel.app",
+        domain: "throughline.swellmade.dev",
       },
       links: [
-        { label: "Live demo", href: "https://throughline-gray-one.vercel.app" },
+        { label: "Live demo", href: "https://throughline.swellmade.dev" },
         { label: "Source code", href: "https://github.com/tmtuanyd/throughline" },
       ],
     },
@@ -1181,10 +1182,10 @@ export const site = {
       image: {
         src: "/projects/scopeline.webp",
         alt: "Scopeline project overview: heading for 325 hours, 45 past the 280 agreed.",
-        domain: "scopeline-seven.vercel.app",
+        domain: "scopeline.swellmade.dev",
       },
       links: [
-        { label: "Live demo", href: "https://scopeline-seven.vercel.app" },
+        { label: "Live demo", href: "https://scopeline.swellmade.dev" },
         { label: "Source code", href: "https://github.com/tmtuanyd/scopeline" },
       ],
     },
@@ -1213,10 +1214,10 @@ export const site = {
       image: {
         src: "/projects/planform.webp",
         alt: "Planform with a furnished flat as a 2D plan on the left and in 3D on the right.",
-        domain: "planform-rho.vercel.app",
+        domain: "planform.swellmade.dev",
       },
       links: [
-        { label: "Live demo", href: "https://planform-rho.vercel.app" },
+        { label: "Live demo", href: "https://planform.swellmade.dev" },
         { label: "Source code", href: "https://github.com/tmtuanyd/planform" },
       ],
     },
@@ -1245,10 +1246,10 @@ export const site = {
       image: {
         src: "/projects/overhead.webp",
         alt: "Overhead showing the globe above Sydney with tonight's satellite passes.",
-        domain: "overhead-sable.vercel.app",
+        domain: "overhead.swellmade.dev",
       },
       links: [
-        { label: "Live demo", href: "https://overhead-sable.vercel.app" },
+        { label: "Live demo", href: "https://overhead.swellmade.dev" },
         { label: "Source code", href: "https://github.com/tmtuanyd/overhead" },
       ],
     },
@@ -1279,10 +1280,10 @@ export const site = {
       image: {
         src: "/projects/shelfwright.webp",
         alt: "Shelfwright showing an oak bookcase in 3D with its size controls and price.",
-        domain: "shelfwright-omega.vercel.app",
+        domain: "shelfwright.swellmade.dev",
       },
       links: [
-        { label: "Live demo", href: "https://shelfwright-omega.vercel.app" },
+        { label: "Live demo", href: "https://shelfwright.swellmade.dev" },
         { label: "Source code", href: "https://github.com/tmtuanyd/shelfwright" },
       ],
     },
