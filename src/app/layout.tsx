@@ -21,6 +21,10 @@ export const metadata: Metadata = {
   title: `${site.name} — ${site.role}`,
   description: site.tagline,
   openGraph: {
+    type: "website",
+    // The page being shared, not always the home page.
+    url: "./",
+    siteName: site.name,
     title: `${site.name} — ${site.role}`,
     description: site.tagline,
   },
