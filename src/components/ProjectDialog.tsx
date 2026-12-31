@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ContactBar, EmailButton, WhatsAppButton } from "@/components/ContactBar";
 import { ProjectClip, wantsClips } from "@/components/ProjectClip";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { liftBoard } from "@/components/board/BoardLayer";
@@ -287,6 +288,14 @@ export function ProjectDialog() {
             >
               Close
             </button>
+            {/* The whole bar has its own corner on wide windows. */}
+            <span className="ml-1 flex lg:hidden">
+              <EmailButton hasLabel={false} />
+              <WhatsAppButton hasLabel={false} />
+            </span>
+          </div>
+          <div className="hidden lg:contents">
+            <ContactBar />
           </div>
         </div>
       )}

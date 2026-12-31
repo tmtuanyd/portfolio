@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Experience, Skills } from "@/components/Background";
 import { BoardLayer } from "@/components/board/BoardLayer";
 import { Contact } from "@/components/Contact";
-import { ContactDock } from "@/components/ContactDock";
+import { ContactBar } from "@/components/ContactBar";
 import { Intro } from "@/components/intro/Intro";
 import { ProjectDialog } from "@/components/ProjectDialog";
 import { Projects } from "@/components/Projects";
@@ -16,6 +16,7 @@ export default function Home() {
     <div className="home">
       <SmoothScroll />
       <SiteHeader />
+      <ContactBar />
       <main>
         <Intro />
         <div className="paper">
@@ -28,7 +29,6 @@ export default function Home() {
         <Contact />
       </main>
       <BoardLayer />
-      <ContactDock />
       <ProjectDialog />
     </div>
   );

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ContactBar } from "@/components/ContactBar";
 import { site } from "@/data/site";
 import { allProjects } from "@/lib/projects";
 
@@ -13,10 +14,8 @@ export function CvPage() {
         <Link href="/" className="bar flex h-12 items-center rounded-full px-5 text-[15px] font-medium">
           Back to portfolio
         </Link>
-        <a href={site.cvPdf} download className="bar flex h-12 items-center rounded-full px-5 text-[15px] font-medium">
-          Download PDF
-        </a>
       </header>
+      <ContactBar />
 
       <main className="mx-auto max-w-[84rem] px-5 pt-16 pb-24 md:px-10 md:pt-24 md:pb-36">
         <h1 className="giant">

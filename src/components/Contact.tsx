@@ -84,7 +84,7 @@ export function Contact() {
             ))}
           </p>
         </div>
-      <form data-rail="end" onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2 lg:col-span-6">
+      <form id="contact-form" data-rail="end" onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2 lg:col-span-6">
         <label className="block">
           <span className="text-sm font-medium text-ink">
             Name

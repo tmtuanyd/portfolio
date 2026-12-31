@@ -266,57 +266,107 @@ html.lenis {
   }
 }
 
-/* Two dark bars that read on any colour: the way around at the top, the person at the bottom. */
-.bar,
-.contact-dock {
+/* Dark bars that read on any colour. */
+.bar {
   background: rgb(18 18 17 / 0.86);
   color: #fff;
   backdrop-filter: blur(20px) saturate(1.4);
 }
 
-.contact-dock {
+.contact-bar {
   position: fixed;
-  bottom: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
   left: 50%;
   z-index: 40;
   display: flex;
   width: max-content;
-  align-items: center;
-  gap: 0.625rem;
   translate: -50% 0;
-  border-radius: 1.35rem;
-  padding: 0.6rem;
-  box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.25);
+  border-radius: 99px;
+  padding: 0.25rem;
+  box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.25);
   transition:
     transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0.45s;
 }
 
-@media (min-width: 64rem) {
-  .contact-dock {
-    display: none;
-  }
-}
-
-.contact-dock[data-hidden="true"] {
-  visibility: hidden;
-  transform: translateY(200%);
-}
-
-.dock-button {
-  display: inline-flex;
+.contact-button {
+  position: relative;
+  display: flex;
+  min-width: 2.75rem;
   height: 2.75rem;
   align-items: center;
-  border-radius: 0.85rem;
-  padding: 0 1.05rem;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 99px;
   font-size: 0.9375rem;
   font-weight: 500;
   white-space: nowrap;
-  transition: opacity 0.2s ease;
+  transition:
+    background 0.2s ease,
+    opacity 0.2s ease;
 }
 
-.dock-button:hover {
+.contact-button:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.contact-button-main {
+  margin-left: 0.25rem;
+  background: #f6f5f1;
+  color: #121210;
+}
+
+.contact-button-main:has(span) {
+  padding: 0 1rem;
+}
+
+.contact-button-main:hover {
+  background: #f6f5f1;
   opacity: 0.85;
+}
+
+.contact-copied {
+  position: absolute;
+  bottom: calc(100% + 0.75rem);
+  left: 50%;
+  translate: -50% 0;
+  border-radius: 99px;
+  background: #121210;
+  padding: 0.35rem 0.85rem;
+  color: #fff;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 63.99rem) {
+  /* The form and the same links are on the screen, and the bar would lie over the fields. */
+  .contact-bar[data-at-form="true"] {
+    visibility: hidden;
+    transform: translateY(200%);
+  }
+}
+
+@media (min-width: 64rem) {
+  .contact-bar {
+    top: 1rem;
+    right: 1.5rem;
+    bottom: auto;
+    left: auto;
+    translate: none;
+  }
+
+  .contact-button {
+    height: 2.5rem;
+    min-width: 2.5rem;
+  }
+
+  .contact-button:has(> span:not([role])) {
+    padding: 0 0.8rem;
+  }
+
+  .contact-copied {
+    top: calc(100% + 0.75rem);
+    bottom: auto;
+  }
 }
 
 /* A project in the lists: its own colour, its name, its picture rising from the lower edge. */
@@ -414,7 +464,7 @@ html.lenis {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .contact-dock,
+  .contact-bar,
   .project-card .project-shot {
     transition: none;
   }
