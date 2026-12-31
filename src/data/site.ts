@@ -59,6 +59,7 @@ export const site = {
   social: {
     github: "https://github.com/tmtuanyd",
     linkedin: "https://www.linkedin.com/in/tuan-tran-71ba90191",
+    whatsapp: `https://wa.me/84346731336?text=${encodeURIComponent("Hi Tuan, I found your portfolio and ")}`,
   },
   builtFor: [
     "ReelWork",

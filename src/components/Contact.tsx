@@ -68,6 +68,7 @@ export function Contact() {
           </p>
           <p className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-lg">
             {[
+              { label: "WhatsApp", href: site.social.whatsapp },
               { label: "LinkedIn", href: site.social.linkedin },
               { label: "GitHub", href: site.social.github },
             ].map((link) => (
