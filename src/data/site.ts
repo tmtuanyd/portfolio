@@ -232,9 +232,9 @@ export const site = {
       title: "Full-Stack and AI Engineer",
       period: "Dec 2026 – Present",
       place: "My own, not for clients",
-      projects: "Storypole, Soleira, Counterhand, Sunpitch, Clausebook, Tallyroom, Hookline and seven more",
+      projects: "Storypole, LostPenny, Soleira, Counterhand, Sunpitch, Clausebook, Tallyroom, Hookline and seven more",
       highlights: [
-        "Built and deployed fourteen web apps, from a job book for builders and AI assistants to a webhook delivery service and 3D design tools.",
+        "Built and deployed fifteen web apps, from a job book for builders and AI assistants to a webhook delivery service and 3D design tools.",
         "Designed AI agents that propose while a person decides: they answer calls and chats, check invoices and draft orders, and code verifies prices, sums and quotes.",
         "Added Python and FastAPI to my stack for contract search and home matching, and connected apps through MCP servers and n8n.",
         "Built them with Claude Code. The public repositories have tests, CI and written design decisions.",
@@ -859,6 +859,39 @@ export const site = {
         domain: "storypole.swellmade.dev",
       },
       links: [{ label: "Live app", href: "https://storypole.swellmade.dev" }],
+    },
+    {
+      slug: "lostpenny",
+      title: "LostPenny",
+      color: { bg: "#63cc92", ink: "#14161a" },
+      category: "Spreadsheet and invoice checks for accountants",
+      client: "Personal project",
+      summary:
+        "For accountants, and for anyone whose totals do not match. Drop in the files and see which rows are off, by how much and why. Everything runs in the browser, so no file is uploaded.",
+      highlights: [
+        "Twelve tools: compare, merge and reconcile Excel files, turn bank statement PDFs into Excel, find invoices that were entered twice, spread prepaid costs, and more.",
+        "Checks a month of e-invoices against the books: what is missing, booked with another amount or booked twice. It reads seven XML formats, from Peppol to Mexico's CFDI.",
+        "Every result adds up to the last cent. What cannot be explained is shown as open, not guessed away.",
+        "On 92 public PDF invoices, the samples its rules were tuned on, it read 87 totals and 87 dates correctly.",
+        "In English, Vietnamese and Chinese. 227 automated tests, and browser checks of every tool in light and dark at six widths.",
+      ],
+      tryIt:
+        "Free and without an account. Every tool has sample files, so you can see a result in one click. It does not read scanned documents.",
+      stack: {
+        frontend: ["Astro", "React", "TypeScript", "Web Workers", "PDF.js", "SheetJS"],
+        services: ["Cloudflare Pages"],
+        testing: ["Playwright", "Vitest"],
+      },
+      video: "/videos/lostpenny.mp4",
+      image: {
+        src: "/projects/lostpenny.webp",
+        alt: "LostPenny: four differences between the books and the invoices, with a till receipt that adds them up and a table of two invoices that were booked wrongly.",
+        domain: "lostpenny.swellmade.dev",
+      },
+      links: [
+        { label: "Live site", href: "https://lostpenny.swellmade.dev" },
+        { label: "Check invoices against the books", href: "https://lostpenny.swellmade.dev/xml-invoice-to-excel/" },
+      ],
     },
     {
       slug: "soleira",
